@@ -1010,6 +1010,8 @@ button.lb-note:hover, button.lb-note:focus-visible { color: var(--teal-bright); 
 @media (prefers-reduced-motion: reduce) { .tm-dots circle, .tm-edges line { transition: none; } }
 
 /* Leaderboard: Elo-style rating column */
+.lbt .c-rel { white-space: nowrap; font-size: 13px; color: var(--night-muted); }
+.lbt th.c-rel button[aria-pressed="true"] { color: #fff; }
 .lbt .c-rating { min-width: 74px; }
 .lbt .v-rating { display: inline-block; font: 600 14px var(--mono); color: #fff; line-height: 1.2; }
 .lbt .v-rating small { display: block; font: 400 10.5px var(--mono); color: var(--night-muted); }

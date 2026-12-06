@@ -740,6 +740,7 @@
   }
 
   // ------------------------------------------------------------------ leaderboard page
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   // Data: static/data/leaderboard.json, written by website_release/build_leaderboard.py (policy
   // names, types, affiliations, logos and every score live there). explorer.json supplies the
   // example rollouts, which exist only for the paper's policies.
@@ -809,8 +810,10 @@
         ...(both ? tr.frameworks.map(f => ({ k: 'fw:' + f.id, label: f.label.split(' – ').pop(), dot: FW_COLOR[f.id], get: (v, r) => r.scores[f.id] && r.scores[f.id][OVERALL] })) : []),
         ...FAM.slice(0, OVERALL).map((f, i) => ({ k: 'f' + i, label: f, fam: i, get: v => v[i] }))];
       const byRating = state.sort === 'rating';
-      if (!byRating && !cols.some(c => c.k === state.sort)) state.sort = 'overall';
-      const sortCol = byRating ? { k: 'rating', label: 'Rating' } : cols.find(c => c.k === state.sort);
+      // Sorting by release date reorders the rows (newest first) but keeps the ranks of the Overall column.
+      const byRel = state.sort === 'released';
+      if (!byRating && !byRel && !cols.some(c => c.k === state.sort)) state.sort = 'overall';
+      const sortCol = byRating ? { k: 'rating', label: 'Rating' } : cols.find(c => c.k === (byRel ? 'overall' : state.sort));
 
       const full = r => r.status === 'complete' || (fw && r.tasks[fw] >= 99);
       const scored = inTrack.map(r => ({ r, v: scores(r) || (fw ? null : FAM.map(() => null)) })).filter(x => x.v);
@@ -818,6 +821,7 @@
       const ranked = scored.filter(x => full(x.r)).sort((a, b) => val(b) - val(a));
       ranked.forEach((x, i) => (x.rank = i + 1));
       const partial = scored.filter(x => !full(x.r)).sort((a, b) => val(b) - val(a));
+      if (byRel) [ranked, partial].forEach(l => l.sort((a, b) => (b.r.released || '').localeCompare(a.r.released || '') || val(b) - val(a)));
       const q = state.q.trim().toLowerCase();
       const show = [...ranked, ...partial].filter(x => (state.type === 'all' || x.r.type === state.type) && (!q || (x.r.name + ' ' + x.r.org).toLowerCase().includes(q)));
       const maxOverall = Math.max(...ranked.map(x => (x.v[OVERALL] ? x.v[OVERALL].rate : 0)), 1);
@@ -853,6 +857,8 @@
             : `<span class="${cls}" style="--v:${w.toFixed(3)}">${inner}</span>`}</td>`;
         }).join('');
         const g = rating(r);
+        const rel = r.released ? `${MONTHS[+r.released.slice(5) - 1]} ${r.released.slice(0, 4)}` : '';
+        const relcell = `<td class="c-rel">${rel ? `<time datetime="${r.released}">${rel}</time>` : '<span class="v-none">—</span>'}</td>`;
         const rcell = `<td class="num c-rating">${g ? `<span class="v-rating" title="Rating ${g.r} ± ${g.se} (one standard error)">${g.r}<small>± ${g.se}</small></span>` : '<span class="v v-none">—</span>'}</td>`;
         const need = fw ? 100 : 100 * tr.frameworks.length;
         const have = fw ? (r.tasks[fw] || 0) : tr.frameworks.reduce((a, f) => a + (r.tasks[f.id] || 0), 0);
@@ -864,7 +870,7 @@
           <td>${rank ? `<span class="lb-rank r${rank}">${rank}</span>` : '<span class="lb-rank" title="Unranked: evaluation still in progress">—</span>'}</td>
           <td class="c-model"><span class="lb-name"><button type="button" class="lb-chev" data-open="${r.id}" aria-label="${open ? 'Hide' : 'Show'} details for ${esc(r.name)}"></button>${r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${esc(r.name)}</a>` : esc(r.name)}${r.note ? `<button type="button" class="lb-note" data-note="${esc(r.note)}" aria-label="Note: ${esc(r.note)}">i</button>` : ''}</span>${rank ? '' : `<small>in progress · ${have} of ${need} tasks</small>`}</td>
           <td>${r.type ? `<span class="lb-type t-${r.type.toLowerCase()}" title="${esc(TYPE_NAME[r.type] || r.type)}">${esc(r.type)}</span>` : ''}</td>
-          <td class="c-aff">${r.org ? `<span class="lb-org">${logo}<span>${esc(r.org)}</span></span>` : '<span class="v-none">—</span>'}</td>${cells.replace('</td>', '</td>' + rcell)}</tr>${open ? more(r, cols.length + 6) : ''}`;
+          <td class="c-aff">${r.org ? `<span class="lb-org">${logo}<span>${esc(r.org)}</span></span>` : '<span class="v-none">—</span>'}</td>${relcell}${cells.replace('</td>', '</td>' + rcell)}</tr>${open ? more(r, cols.length + 7) : ''}`;
       };
 
       // Expanded row: what the policy is, and its scores in every framework of the track.
@@ -886,17 +892,18 @@
           <div class="lb-break"><table><thead><tr><th>Framework</th>${order.map(i => `<th>${esc(FAM[i])}</th>`).join('')}<th>Tasks</th><th>Episodes</th><th>Rating</th></tr></thead><tbody>${lines}</tbody></table></div>
         </div></td></tr>`;
       };
-      table.innerHTML = `<thead><tr><th class="c-cmp" title="Tick up to ${CMP_MAX} policies to compare">Cmp</th><th>Rank</th><th class="c-model">Model</th><th>Type</th><th class="c-aff">Affiliation</th>${cols.map(th).join('').replace('</th>', '</th>' + th({ k: 'rating', label: 'Rating' }).replace('</button></th>', '</button> <button type="button" class="lb-note" data-note="Elo-style score. Each task gets a difficulty and each method an ability, fit from per-task results. 1000 is the average method; 400 points more means ten times the odds of solving a given task. Details below the table." aria-label="How the rating is calculated">i</button></th>'))}</tr></thead><tbody>` +
-        (show.map(row).join('') || `<tr><td class="lb-empty" colspan="${cols.length + 6}">No matching policy here.</td></tr>`) + '</tbody>';
+      table.innerHTML = `<thead><tr><th class="c-cmp" title="Tick up to ${CMP_MAX} policies to compare">Cmp</th><th>Rank</th><th class="c-model">Model</th><th>Type</th><th class="c-aff">Affiliation</th><th class="c-rel" aria-sort="${byRel ? 'descending' : 'none'}"><button type="button" data-sort="released" aria-pressed="${byRel}" title="Sort by release date, newest first">Released</button></th>${cols.map(th).join('').replace('</th>', '</th>' + th({ k: 'rating', label: 'Rating' }).replace('</button></th>', '</button> <button type="button" class="lb-note" data-note="Elo-style score. Each task gets a difficulty and each method an ability, fit from per-task results. 1000 is the average method; 400 points more means ten times the odds of solving a given task. Details below the table." aria-label="How the rating is calculated">i</button></th>'))}</tr></thead><tbody>` +
+        (show.map(row).join('') || `<tr><td class="lb-empty" colspan="${cols.length + 7}">No matching policy here.</td></tr>`) + '</tbody>';
 
       const nR = show.filter(x => x.rank).length, nP = show.length - nR;
-      sub.textContent = `${nR} ranked${nP ? ` · ${nP} in progress` : ''} · ${both ? tr.label : tr.frameworks.find(f => f.id === fw).label} · ranked by ${sortCol.label} · success rate (%) and rating, higher is better · updated ${lb.generated}`;
+      sub.textContent = `${nR} ranked${nP ? ` · ${nP} in progress` : ''} · ${both ? tr.label : tr.frameworks.find(f => f.id === fw).label} · ranked by ${sortCol.label}${byRel ? ' · sorted by release date' : ''} · success rate (%) and rating, higher is better · updated ${lb.generated}`;
       $('#lb-cap').innerHTML = (state.track === 'droid'
         ? 'DROID-setup checkpoints on a Franka arm, evaluated on the 100 MolmoSpaces Kitchen tasks and the 100 RoboEval Blocks tasks. '
         : 'LIBERO checkpoints, evaluated on the 100 LIBERO tasks. These are different checkpoints from the DROID track, so the two tracks are not comparable. ')
         + (both ? 'Overall and family scores are the mean of the two frameworks. Pick a framework for standard errors.'
           : 'Episode-weighted success rate (%) ± binomial standard error' + (lb.results === 'repaired' ? ', on the repaired task versions.' : '. Scores of the policies in the paper are those of its Table II; selecting one of them shows its rollouts.'))
         + ' Rating is an Elo-style score ± one standard error' + (both ? ', here the mean of the two frameworks' : '') + '; see “How the rating is calculated” below.'
+        + ' Released is the month the method or its checkpoint first became public.'
         + ' Rows marked “in progress” are still being evaluated and are not ranked. The <span class="lb-note">i</span> marker gives evaluation notes for a policy.';
       history.replaceState(null, '', '#' + (state.policy && fw ? `${fw}/${exId(lb.rows.find(r => r.id === state.policy))}/${state.family}` : fw && tr.frameworks.length > 1 ? fw : state.track));
       renderDetail(fw);
