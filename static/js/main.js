@@ -79,6 +79,32 @@
     if (+el.dataset.count !== total) { el.dataset.count = total; el.textContent = total.toLocaleString('en-US'); }
   }).catch(() => {});
 
+  // ------------------------------------------------------------------ Contribute page: counts and open gaps
+  if ($('#gaps')) Promise.all(['leaderboard', 'tasks'].map(f => fetch(`static/data/${f}.json`, { cache: 'no-cache' }).then(r => r.json()))).then(([lb, tk]) => {
+    const FW = { kitchen: 'MolmoSpaces', blocks: 'RoboEval', libero: 'LIBERO' }, pct = v => v.toFixed(1) + '%';
+    const tasks = tk.tasks.filter(t => !t.hidden);
+    const rows = lb.rows.filter(r => r.status !== 'pending');
+    $('#c-tasks').textContent = tasks.length; $('#c-entries').textContent = rows.length;
+    // 2000-step reruns are not comparable with the other rows
+    const cmp = rows.filter(r => !r.id.includes('_h2k'));
+    const cells = fi => cmp.flatMap(r => Object.entries(r.scores).filter(([, s]) => s[fi]).map(([lane, s]) => ({ rate: s[fi].rate, lane, r })));
+    const best = fi => cells(fi).reduce((a, b) => (b.rate > a.rate ? b : a));
+    const nFam = lb.families.length - 1;                       // the last entry is Overall
+    let fi = 0; for (let i = 1; i < nFam; i++) if (best(i).rate < best(fi).rate) fi = i;
+    const fb = best(fi), fc = cells(fi), zero = fc.filter(c => c.rate === 0).length;
+    const set = (id, small, big, text, href) => { const a = $(id); a.href = href; a.innerHTML = `<small>${esc(small)}</small><b>${esc(big)}</b><span>${esc(text)}</span>`; };
+    set('#gap-family', lb.families[fi], '≤ ' + pct(fb.rate),
+      `The weakest capability family. The best score on any framework is ${pct(fb.rate)} (${fb.r.name} on ${FW[fb.lane]}), and ${zero} of ${fc.length} framework results are 0%.`,
+      `leaderboard.html#${fb.lane}/${fb.r.id.split('@')[0]}/${fi}`);
+    const un = tasks.filter(t => !Object.values(t.rates || {}).some(v => v[0] > 0)), by = l => un.filter(t => t.lane === l).length;
+    set('#gap-unsolved', 'Unsolved tasks', `${un.length} of ${tasks.length}`,
+      `No policy has succeeded in any episode of these tasks: ${by('kitchen')} on MolmoSpaces, ${by('blocks')} on RoboEval and ${by('libero')} on LIBERO.`, 'tasks.html');
+    const top = Object.keys(FW).map(lane => cmp.filter(r => r.scores[lane] && r.scores[lane][nFam]).map(r => ({ rate: r.scores[lane][nFam].rate, lane, r })).reduce((a, b) => (b.rate > a.rate ? b : a)));
+    const hard = top.reduce((a, b) => (b.rate < a.rate ? b : a));
+    set('#gap-lane', FW[hard.lane], pct(hard.rate),
+      `The hardest framework. The best entry, ${hard.r.name}, solves ${pct(hard.rate)} of its episodes.`, `leaderboard.html#${hard.lane}/${hard.r.id.split('@')[0]}/${nFam}`);
+  }).catch(() => {});
+
   // ------------------------------------------------------------------ BibTeX
   if ($('#copy-bib')) $('#copy-bib').addEventListener('click', async e => {
     try { await navigator.clipboard.writeText($('#bibtex').textContent); e.target.textContent = 'Copied'; }

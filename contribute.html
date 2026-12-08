@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/style.css?v=26">
+  <link rel="stylesheet" href="static/css/style.css?v=27">
 </head>
 <body>
 
@@ -40,9 +40,9 @@
     <h1>The repository grows with what people ask of it</h1>
     <p class="lede">A fixed benchmark can only test what its designers anticipated. RoboCommons is meant to keep growing: you describe a behavior you want to evaluate, the harness builds and verifies the task, and it joins a repository that any policy can be run against.</p>
     <div class="page-stats">
-      <div><b>300+</b><span>tasks so far</span></div>
+      <div><b id="c-tasks">296</b><span>tasks so far</span></div>
       <div><b>3</b><span>frameworks connected</span></div>
-      <div><b>8</b><span>policies evaluated</span></div>
+      <div><b id="c-entries">63</b><span>leaderboard entries</span></div>
     </div>
   </div>
 </header>
@@ -75,7 +75,7 @@
           <li>Per-task and per-family success, not just one score</li>
           <li>Rollouts kept for every cell</li>
         </ul>
-        <p class="way-foot"><a href="leaderboard.html">See the current leaderboard</a></p>
+        <p class="way-foot"><a href="#request">Request an evaluation</a> · <a href="leaderboard.html">Leaderboard</a></p>
       </article>
       <article class="way">
         <span class="way-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8"/></svg></span>
@@ -86,7 +86,7 @@
           <li>Simulation and success checking</li>
           <li>Evaluation in the framework's own loop</li>
         </ul>
-        <p class="way-foot"><a href="./#frameworks">See the three connected so far</a></p>
+        <p class="way-foot"><a href="#request">Request an integration</a> · <a href="./#frameworks">The three so far</a></p>
       </article>
     </div>
   </div>
@@ -127,17 +127,52 @@
   </div>
 </section>
 
+<section class="section section-tint" id="request">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Request an integration</p>
+      <h2>Add your method or framework</h2>
+      <p class="lede">Fill in the request form. We reply by email and may ask follow-up questions.</p>
+    </div>
+    <div class="ways" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <article class="way">
+        <span class="way-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
+        <h3>Your method on the leaderboard</h3>
+        <p>For a policy, world-action model or agent you want evaluated on the repository. The form asks for:</p>
+        <ul>
+          <li>Inference code and the checkpoint to use</li>
+          <li>The observations it needs and the actions it outputs</li>
+          <li>The track: DROID setup, LIBERO or both</li>
+        </ul>
+        <div class="section-cta"><a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSeIqL4a_97BD7WOJFjJFIyUdfMqUuTMGFF0VR-xuCKmcSXTSA/viewform" target="_blank" rel="noopener">Request a method evaluation</a></div>
+      </article>
+      <article class="way">
+        <span class="way-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8"/></svg></span>
+        <h3>Your framework in the commons</h3>
+        <p>For a simulation framework you want tasks authored and evaluated in. The form asks for:</p>
+        <ul>
+          <li>The repository, simulator and robot</li>
+          <li>How a task and its success condition are defined</li>
+          <li>How a policy is run on a task</li>
+        </ul>
+        <div class="section-cta"><a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSeIqL4a_97BD7WOJFjJFIyUdfMqUuTMGFF0VR-xuCKmcSXTSA/viewform" target="_blank" rel="noopener">Request a framework integration</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="section section-dark" id="gaps">
   <div class="wrap">
     <div class="section-head">
       <p class="kicker kicker-light">Where new tasks help most</p>
-      <h2>Open gaps in the paper’s evaluation</h2>
-      <p class="lede">These are the places where the paper’s results, on five policies per framework and the original task versions, are thinnest. The <a href="leaderboard.html">leaderboard</a> has the current numbers. Linked variations that hold the goal fixed and change one factor give finer resolution than family averages.</p>
+      <h2>Open gaps on the current leaderboard</h2>
+      <p class="lede">These figures are computed from the current <a href="leaderboard.html">leaderboard</a> and update with it. Linked variations that hold the goal fixed and change one factor give finer resolution than family averages.</p>
     </div>
+    <!-- Filled from leaderboard.json and tasks.json by main.js; the text below is the fallback (2026-12-08). -->
     <div class="gaps">
-      <a class="gap" href="leaderboard.html#blocks/molmoact2/1"><small>Semantic grounding</small><b>≤ 1.5%</b><span>No policy scores above 1.5% in any framework. Tasks that grade the difficulty of grounding would show where it starts to fail.</span></a>
-      <a class="gap" href="leaderboard.html#libero/molmoact2/2"><small>Articulation &amp; affordance</small><b>36–58% → 0%</b><span>Four policies succeed at partial microwave closure, and every policy fails every episode at near-complete closure.</span></a>
-      <a class="gap" href="leaderboard.html#libero/molmoact2/0"><small>Horizon</small><b>56.4% → 7.6%</b><span>Adding a second placement to the tray task reduces average success sharply.</span></a>
+      <a class="gap" id="gap-family" href="leaderboard.html"><small>Semantic grounding</small><b>≤ 20.0%</b><span>The weakest capability family. The best score on any framework is 20.0% (Claude Opus 5.5 (as policy) on RoboEval), and 61 of 95 framework results are 0%.</span></a>
+      <a class="gap" id="gap-unsolved" href="tasks.html"><small>Unsolved tasks</small><b>77 of 296</b><span>No policy has succeeded in any episode of these tasks: 32 on MolmoSpaces, 15 on RoboEval and 30 on LIBERO.</span></a>
+      <a class="gap" id="gap-lane" href="leaderboard.html"><small>MolmoSpaces</small><b>14.0%</b><span>The hardest framework. The best entry, Claude Opus 5.5 (as policy), solves 14.0% of its episodes.</span></a>
     </div>
   </div>
 </section>
@@ -146,13 +181,13 @@
   <div class="wrap wrap-narrow">
     <div class="section-head">
       <h2>Get started</h2>
-      <p class="lede">The authoring harness and the task repository are being prepared for release. Instructions for submitting tasks and policy results will be posted here with them.</p>
+      <p class="lede">The rollouts of every policy on every task are public. The authoring harness and the task programs are being prepared for release, and instructions for authoring tasks yourself will be posted here with them. To have a method or framework added now, <a href="#request">send a request</a>.</p>
     </div>
-    <!-- TODO(release): link the code repo and dataset (remove data-todo), and add the submission channel (issue template, form or contact address). -->
+    <!-- TODO(release): link the code repo (remove data-todo), and add how to author tasks. Method and framework requests go through the Google Form in #request. -->
     <div class="links">
       <a class="btn btn-light" href="static/robocommons.pdf">Read the paper</a>
       <a class="btn" href="#" data-todo="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>Code</a>
-      <a class="btn" href="#" data-todo="data"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Tasks &amp; Rollouts</a>
+      <a class="btn" href="https://huggingface.co/datasets/helen9975/robocommons-rollouts"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Rollouts</a>
     </div>
   </div>
 </section>
@@ -165,6 +200,6 @@
   </div>
 </footer>
 
-<script src="static/js/main.js?v=26" defer></script>
+<script src="static/js/main.js?v=27" defer></script>
 </body>
 </html>
