@@ -865,6 +865,7 @@
       renderCompare(cols.filter(c => !c.k.startsWith('fw:')), scored);
       lastGap = [cols.filter(c => !c.k.startsWith('fw:')), pool];
       renderGap(...lastGap);
+      renderTime();
       const max = Math.max(...ranked.flatMap(x => x.v.map(c => (c ? c.rate : 0))), 1);
 
       const th = c => `<th class="num" aria-sort="${c.k === state.sort ? 'descending' : 'none'}"><button type="button" data-sort="${c.k}" aria-pressed="${c.k === state.sort}" title="Rank by ${esc(c.label)}">${c.dot ? `<span class="lane-dot" style="--c:${c.dot}"></span> ` : ''}${esc(c.label)}</button></th>`;
@@ -939,6 +940,100 @@
     // ranked policy is a spoke reaching inward by its success rate in the column the table is ranked
     // by. Policies are grouped around the rim by type, best first. Hovering a spoke reads it out in the
     // side panel; clicking ticks it for comparison. The table below is the accessible view.
+    // Rating against first public release or against cost per episode (log scale), with a step line through the
+    // methods that set a new best going left to right: the record over time, or the cost-performance frontier. Follows the track, framework and type filters. The 2,000-step LIBERO reruns are left out: they
+    // are not comparable with the 520-step rows. The table below is the accessible view.
+    let timeW = 0, axis = 'time';
+    const usd = v => '$' + (v >= .995 ? v.toFixed(2) : v >= .0995 ? v.toFixed(2) : v >= .00995 ? v.toFixed(3) : v.toFixed(4));
+    // Cost per episode in the current view; across two frameworks it is the mean of the two, like the scores.
+    const cost = r => {
+      const c = r.cost || {}, fw = cellFw(), v = fw ? [c[fw]] : trackOf(state.track).frameworks.map(f => c[f.id]);
+      return v.every(x => x > 0) ? v.reduce((a, x) => a + x, 0) / v.length : null;
+    };
+    const renderTime = () => {
+      const box = $('#lb-time');
+      if (!box) return;
+      const wrap = box.closest('.lb-timewrap');
+      const mon = s => +s.slice(0, 4) * 12 + (+s.slice(5) - 1);
+      const pts = lb.rows.filter(r => r.track === state.track && r.status !== 'pending' && r.released && !r.id.includes('_h2k') && (state.type === 'all' || r.type === state.type))
+        .map(r => ({ r, g: rating(r), m: mon(r.released), c: cost(r) })).filter(p => p.g && (axis === 'time' || p.c));
+      const byCost = axis === 'cost';
+      seg($('#lb-time-axis'), [['time', 'Release date'], ['cost', 'Cost per episode']], axis, 'axis');
+      $('#lb-time-title').textContent = byCost ? 'What does performance cost?' : 'Progress over time';
+      $('#lb-time-sub').textContent = byCost ? 'Each dot is one method, placed by its rating and its estimated cost per episode. The line is the best rating available at each price.' : 'Each dot is one method, placed by its rating and the month it was first released. The line follows the best rating so far.';
+      $('#lb-time-note').hidden = !byCost;
+      wrap.hidden = pts.length < 2;
+      if (wrap.hidden) return;
+      const W = timeW = box.clientWidth, small = W < 620, H = small ? 320 : 400;
+      const M = { l: 44, r: small ? 14 : 26, t: 26, b: 34 }, dotR = small ? 4.5 : 5.5, f1 = n => n.toFixed(1);
+      const lg = Math.log10, m0 = byCost ? lg(Math.min(...pts.map(p => p.c))) - .15 : Math.min(...pts.map(p => p.m)), m1 = byCost ? lg(Math.max(...pts.map(p => p.c))) + .15 : Math.max(...pts.map(p => p.m)) + 1;
+      const lo = Math.floor((Math.min(...pts.map(p => p.g.r - p.g.se)) - 30) / 200) * 200, hi = Math.ceil((Math.max(...pts.map(p => p.g.r + p.g.se)) + 30) / 200) * 200;
+      const X = m => M.l + (m - m0) / (m1 - m0) * (W - M.l - M.r), Y = v => M.t + (hi - v) / (hi - lo) * (H - M.t - M.b);
+      // Releases are known to the month only, so methods from one month are spread evenly across it, weakest first.
+      const byM = {};
+      if (byCost) pts.forEach(p => { p.x = X(lg(p.c)); p.y = Y(p.g.r); });
+      else pts.forEach(p => (byM[p.m] = byM[p.m] || []).push(p));
+      Object.values(byM).forEach(l => l.sort((a, b) => a.g.r - b.g.r).forEach((p, i) => { p.x = X(p.m + (i + 1) / (l.length + 1)); p.y = Y(p.g.r); }));
+      const front = [];
+      const add = p => { if (!front.length || p.g.r > front[front.length - 1].g.r) front.push(p); };
+      if (byCost) [...pts].sort((a, b) => a.c - b.c || b.g.r - a.g.r).forEach(add);
+      else Object.keys(byM).map(Number).sort((a, b) => a - b).forEach(m => { add(byM[m][byM[m].length - 1]); });
+      const line = front.map((p, i) => `${i ? `H${f1(p.x)}V${f1(p.y)}` : `M${f1(p.x)} ${f1(p.y)}`}`).join('') + `H${f1(W - M.r)}`;
+      const ticks = [], step = small ? 6 : 3;
+      if (byCost) [.001, .01, .1, 1, 10].forEach(v => { if (lg(v) >= m0 && lg(v) <= m1) ticks.push(lg(v)); });
+      else for (let m = Math.ceil(m0 / step) * step; m < m1; m += step) ticks.push(m);
+      const tick = m => byCost ? '$' + +(10 ** m).toPrecision(1) : `${MONTHS[m % 12]}${small ? ' ’' + String(Math.floor(m / 12)).slice(2) : m % 12 === 0 || m === ticks[0] ? ' ' + Math.floor(m / 12) : ''}`;
+      const rows = [];
+      for (let v = lo; v <= hi; v += 200) rows.push(v);
+      // Names go only on the record setters, placed in the first free spot (upper left is clear of the line).
+      const boxes = pts.map(p => [p.x - dotR - 1, p.y - dotR - 1, p.x + dotR + 1, p.y + dotR + 1]);
+      const labels = [];
+      for (const p of [...front].reverse()) {
+        const name = p.r.name.replace(' (as policy)', ''), w = name.length * 6.7;
+        for (const [dx, dy, end] of [[-10, -9, 1], [-11, 4, 1], [10, 17, 0], [11, 4, 0], [-10, 19, 1], [-10, -24, 1]]) {
+          const x0 = end ? p.x + dx - w : p.x + dx, b = [x0, p.y + dy - 11, x0 + w, p.y + dy + 4];
+          if (b[0] < M.l + 2 || b[2] > W - 2 || b[1] < 0) continue;
+          if (boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) continue;
+          boxes.push(b); labels.push({ x: p.x + dx, y: p.y + dy, end, name }); break;
+        }
+      }
+      const part = p => p.r.status !== 'complete' && !(cellFw() && p.r.tasks[cellFw()] >= 99);
+      const when = p => `${MONTHS[p.m % 12]} ${Math.floor(p.m / 12)}`;
+      box.innerHTML = `<svg class="tm" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="Rating against ${byCost ? 'estimated cost per episode' : 'release date'} for ${pts.length} methods. The best rating is ${esc(front[front.length - 1].r.name)}, ${front[front.length - 1].g.r}. The table below holds the same values.">
+        ${rows.map(v => `<line class="tm-grid" x1="${M.l}" x2="${W - M.r}" y1="${f1(Y(v))}" y2="${f1(Y(v))}"/><text class="tm-ax" x="${M.l - 9}" y="${f1(Y(v) + 4)}" text-anchor="end">${v}</text>`).join('')}
+        <text class="tm-ax" x="0" y="11">Rating</text>
+        ${ticks.map(m => `<text class="tm-ax" x="${f1(X(m))}" y="${H - 10}"${byCost ? ' text-anchor="middle"' : ''}>${tick(m)}</text><line class="tm-tick" x1="${f1(X(m))}" x2="${f1(X(m))}" y1="${H - M.b}" y2="${H - M.b + 5}"/>`).join('')}
+        <path class="tm-front" d="${line}"/>
+        ${pts.map((p, i) => `<g class="tm-dot${front.includes(p) ? ' is-front' : ''}${part(p) ? ' is-part' : ''}" data-i="${i}" tabindex="0" role="img" aria-label="${esc(p.r.name)}, rating ${p.g.r} plus or minus ${p.g.se}, released ${when(p)}${p.c ? `, about ${usd(p.c)} per episode` : ''}${part(p) ? ', evaluation in progress' : ''}" style="--c:${TYPE_COLOR[p.r.type] || '#9fb1bd'}"><line x1="${f1(p.x)}" x2="${f1(p.x)}" y1="${f1(Y(p.g.r + p.g.se))}" y2="${f1(Y(p.g.r - p.g.se))}"/><circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="${dotR}"/></g>`).join('')}
+        ${labels.map(l => `<text class="tg-name" x="${f1(l.x)}" y="${f1(l.y)}" text-anchor="${l.end ? 'end' : 'start'}">${esc(l.name)}</text>`).join('')}
+      </svg><div class="tm-tip" hidden></div>`;
+      const types = Object.keys(TYPE_COLOR).filter(t => pts.some(p => p.r.type === t));
+      $('#lb-time-key').innerHTML = types.map(t => `<span><i style="background:${TYPE_COLOR[t]}"></i>${esc(t)}</span>`).join('')
+        + (pts.some(part) ? '<span><i class="k-part"></i>Evaluation in progress</span>' : '') + `<span><i class="k-line"></i>${byCost ? 'Best at each price' : 'Best so far'}</span>`;
+      const svg = $('svg', box), tip = $('.tm-tip', box), dots = $$('.tm-dot', box);
+      const show = i => {
+        dots.forEach((d, j) => d.classList.toggle('is-lit', j === i));
+        tip.hidden = i < 0;
+        if (i < 0) return;
+        const p = pts[i], el = (t, s) => { const e = document.createElement(t); e.textContent = s; return e; };
+        tip.replaceChildren(el('b', `${p.g.r} ± ${p.g.se}`), el('span', p.r.name), el('small', `${p.r.org ? p.r.org + ' · ' : ''}${when(p)}${part(p) ? ' · in progress' : ''}`), ...(p.c ? [el('small', `≈ ${usd(p.c)} per episode`)] : []));
+        const tw = tip.offsetWidth, th = tip.offsetHeight;
+        tip.style.left = Math.max(0, Math.min(W - tw, p.x + (p.x + 14 + tw > W ? -14 - tw : 14))) + 'px';
+        tip.style.top = Math.max(0, Math.min(H - th, p.y - th / 2)) + 'px';
+      };
+      const near = e => {
+        const q = svg.getBoundingClientRect(), x = e.clientX - q.left, y = e.clientY - q.top;
+        let bi = -1, bd = 26 * 26;
+        pts.forEach((p, i) => { const d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; bi = i; } });
+        show(bi);
+      };
+      svg.addEventListener('pointermove', near); svg.addEventListener('pointerdown', near);
+      svg.addEventListener('pointerleave', () => show(-1));
+      dots.forEach((d, i) => { d.addEventListener('focus', () => show(i)); d.addEventListener('blur', () => show(-1)); });
+    };
+
+    if ($('#lb-time-axis')) $('#lb-time-axis').addEventListener('click', e => { const b = e.target.closest('[data-axis]'); if (b) { axis = b.dataset.axis; renderTime(); $(`#lb-time-axis [data-axis="${axis}"]`).focus(); } });
+
     let lastGap = null, gapKey = '';
     const TYPE_COLOR = { VLA: '#338ced', WAM: '#e76624', Agent: '#00a888' };
     const renderGap = (cols, pool) => {
@@ -1109,6 +1204,7 @@
     gap.addEventListener('click', e => { const d = dotOf(e); if (d) return toggleCmp(d.dataset.gid); const b = e.target.closest('button[data-sort]'); if (b) { state.sort = b.dataset.sort; render(); } });
     gap.addEventListener('keydown', e => { const d = dotOf(e); if (d && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggleCmp(d.dataset.gid); } });
     let gapW = 0;
+    if ($('#lb-time')) new ResizeObserver(() => { if (timeW && Math.abs($('#lb-time').clientWidth - timeW) > 8) renderTime(); }).observe($('#lb-time'));
     new ResizeObserver(() => { const w = gap.clientWidth; if (lastGap && Math.abs(w - gapW) > 8) { gapW = w; renderGap(...lastGap); } }).observe(gap);
 
     render();

@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/style.css?v=27">
+  <link rel="stylesheet" href="static/css/style.css?v=28">
 </head>
 <body>
 
@@ -63,6 +63,12 @@
         <div class="lb-gap-head"><b>How close to solved?</b><span>The centre of the target is every task solved. Each spoke is one method, reaching in from the rim by its success rate.</span></div>
         <div class="lb-gap" id="lb-gap"></div>
       </div>
+      <div class="lb-timewrap">
+        <div class="lb-gap-head"><b id="lb-time-title">Progress over time</b><div class="seg" id="lb-time-axis" role="tablist" aria-label="Bottom axis"></div><span id="lb-time-sub"></span></div>
+        <div class="tg-legend" id="lb-time-key"></div>
+        <div class="lb-time" id="lb-time"></div>
+        <p class="lb-time-note" id="lb-time-note" hidden>Costs are rough estimates and could be off by two to three times. Open models: the time a method spends computing in an episode, at $2.50 per GPU-hour (on LIBERO this includes the simulator). Claude models: the tokens used, at Anthropic’s list prices. Training and idle time are not counted.</p>
+      </div>
       <div class="lb-leaders" id="lb-leaders" aria-label="Leader in each column"></div>
       <div class="lb-compare" id="lb-compare" aria-label="Comparison of the ticked policies" hidden></div>
       <div class="table-wrap"><table class="lbt" id="lb-table"></table></div>
@@ -104,6 +110,6 @@
   </div>
 </footer>
 
-<script src="static/js/main.js?v=27" defer></script>
+<script src="static/js/main.js?v=28" defer></script>
 </body>
 </html>
