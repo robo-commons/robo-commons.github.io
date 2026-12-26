@@ -936,10 +936,6 @@
       renderDetail(fw);
     };
 
-    // "How close to solved": a target. The centre is 100% (every task solved), the rim is 0%, and each
-    // ranked policy is a spoke reaching inward by its success rate in the column the table is ranked
-    // by. Policies are grouped around the rim by type, best first. Hovering a spoke reads it out in the
-    // side panel; clicking ticks it for comparison. The table below is the accessible view.
     // Rating against first public release or against cost per episode (log scale), with a step line through the
     // methods that set a new best going left to right: the record over time, or the cost-performance frontier. Follows the track, framework and type filters. The 2,000-step LIBERO reruns are left out: they
     // are not comparable with the 520-step rows. The table below is the accessible view.
@@ -1034,64 +1030,147 @@
 
     if ($('#lb-time-axis')) $('#lb-time-axis').addEventListener('click', e => { const b = e.target.closest('[data-axis]'); if (b) { axis = b.dataset.axis; renderTime(); $(`#lb-time-axis [data-axis="${axis}"]`).focus(); } });
 
+    // The task tree. Every leaf is a task, on the limb of its capability family, at the height of its difficulty; every
+    // robot is a method, at the height of its rating. Both are on the one rating scale, so a method solves a task at
+    // its own height about half the time. The crown is left open on purpose: harder tasks keep being added.
+    let tree = null;
+    getJSON('static/data/tree.json').then(d => { tree = d; if (lastGap) renderGap(...lastGap); }).catch(() => { $('#lb-gap').closest('.lb-gapwrap').hidden = true; });
     let lastGap = null, gapKey = '';
     const TYPE_COLOR = { VLA: '#338ced', WAM: '#e76624', Agent: '#00a888' };
     const renderGap = (cols, pool) => {
       const box = $('#lb-gap');
+      if (!tree) return;
       const col = cols.find(c => c.k === state.sort) || cols.find(c => c.label === 'Overall') || cols[0];
-      const pts = pool.map(o => ({ o, c: col.get(o.v, o.r) })).filter(p => p.c).sort((a, b) => b.c.rate - a.c.rate);
+      const pts = pool.map(o => ({ o, g: rating(o.r), c: col.get(o.v, o.r) })).filter(p => p.g && !p.o.r.id.includes('_h2k')).sort((a, b) => b.g.r - a.g.r);
       if (!pts.length) { box.innerHTML = ''; return; }
-      const bw = box.clientWidth, stack = bw < 760;
-      const S = Math.round(Math.max(300, Math.min(560, stack ? bw : bw - 300))), cx = S / 2, cy = S / 2, R = S / 2 - (S < 400 ? 26 : 34);
-      const rad = v => R * (1 - v / 100), dotR = S < 400 ? 4 : 5.5;
-      const xy = (deg, r) => [cx + r * Math.cos(deg * Math.PI / 180), cy + r * Math.sin(deg * Math.PI / 180)];
+      const lanes = cellFw() ? [cellFw()] : trackOf(state.track).frameworks.map(f => f.id), ids = new Set(pts.map(p => p.o.r.id));
+      const inFam = t => col.fam === undefined || t.fam === col.fam;
+      const tasks = tree.filter(t => lanes.includes(t.lane)).map(t => ({ ...t, s: t.half.some(p => ids.has(p)) ? 'open' : t.any ? 'part' : 'bud' }));
       const types = Object.keys(TYPE_COLOR).filter(t => pts.some(p => p.o.r.type === t));
-      const GAP = 16, per = (360 - GAP * types.length) / pts.length;
-      let a = -90 + GAP / 2;
-      const marks = [], secs = [];
-      for (const t of types) {
-        const mine = pts.filter(p => p.o.r.type === t), a0 = a;
-        mine.forEach((p, i) => marks.push({ p, deg: a + per * (i + .5), lead: i === 0 }));
-        a += per * mine.length;
-        secs.push({ t, n: mine.length, a0, a1: a });
-        a += GAP;
-      }
-      const best = pts[0], f1 = n => n.toFixed(1);
-      const arc = (a0, a1, r) => { const [x0, y0] = xy(a0, r), [x1, y1] = xy(a1, r); return `M${f1(x0)} ${f1(y0)}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${f1(x1)} ${f1(y1)}`; };
-      const key = [state.track, state.fw, state.type, col.k, S].join('|'), anim = key !== gapKey && !reduceMotion;
+
+      const bw = box.clientWidth, stack = bw < 860, small = bw < 560;
+      const W = Math.round(stack ? bw : Math.min(860, bw - 290)), H = small ? 640 : 720, cx = W / 2, f1 = n => n.toFixed(1);
+      const LO = 330, HI = 2960, base = H - 44, Y = v => base - (v - LO) / (HI - LO) * (base - 8);
+      const V = y => LO + (base - y) / (base - 8) * (HI - LO);
+      const L = small ? 10.5 : 18, gapPx = small ? 8.4 : 14.5, clear = small ? 22 : 40;
+
+      // Branches: a gently bent trunk that runs on up as the middle limb, two limbs to each side, and two boughs off every
+      // limb. x is a function of height, so a leaf or robot can take its exact height from the data.
+      const TOP = 2600, ends = [.1, .29, .5, .71, .9].map(f => f * W), k = W / 860, forks = [600, 760, LO, 820, 660];
+      const stem = v => cx + Math.sin((v - LO) / 390) * 13 * k * Math.min(1, (v - LO) / 500);
+      const limbX = (i, v) => { if (i === 2) return stem(v); const u = Math.max(0, Math.min(1, (v - forks[i]) / (TOP - forks[i])));
+        return stem(forks[i]) + (ends[i] - stem(forks[i])) * (Math.pow(u, .72) + .1 * Math.sin(u * Math.PI)) + Math.sin(u * 8 + i * 1.7) * 9 * k * u; };
+      const boughs = [];
+      [0, 1, 2, 3, 4].forEach(i => {
+        boughs.push({ i, v0: forks[i], v1: TOP, x: v => limbX(i, v), w: i === 2 ? (small ? 36 : 64) : small ? 13 : 25 });
+        const wide = i === 2 ? 92 : 58;
+        [[-1, i === 2 ? 1120 : 1240, 2430], [1, i === 2 ? 1010 : 1480, 2500], ...(i === 2 ? [] : [[-1, 1840, 2560]])].forEach(([side, v0, v1], n) => {
+          const out = side * (n === 2 ? 30 : wide) * k; v0 += i * 37 % 90;
+          boughs.push({ i, v0, v1, side: true, x: v => { const u = Math.max(0, Math.min(1, (v - v0) / (v1 - v0))); return limbX(i, v) + out * (Math.pow(u, .95) + .32 * Math.sin(u * Math.PI)) + Math.sin(u * 6 + i + n) * 5 * k * u; }, w: i === 2 ? (small ? 8 : 15) : small ? 5.5 : 10 });
+        });
+      });
+      const grown = i => boughs.filter(b => b.i === i && (i !== 2 || b.side));
+      const nearest = (i, x, v) => grown(i).filter(b => v >= b.v0 + 60).reduce((a, b) => (!a || Math.abs(b.x(v) - x) < Math.abs(a.x(v) - x) ? b : a), null) || boughs.find(b => b.i === i);
+      const ribbon = (p, w0, w1, pow = 1) => { const n = p.length - 1, w = i => (w1 + (w0 - w1) * Math.pow(1 - i / n, pow)) / 2, l = [], r = [];
+        p.forEach(([x, y], i) => { const a = p[Math.max(0, i - 1)], b = p[Math.min(n, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d, ny = (b[0] - a[0]) / d; l.push(`${f1(x + nx * w(i))} ${f1(y + ny * w(i))}`); r.unshift(`${f1(x - nx * w(i))} ${f1(y - ny * w(i))}`); });
+        return `M${l.join('L')}L${r.join('L')}Z`; };
+      const steps = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
+      const limbs = [...boughs].sort((a, b) => (b.side ? 1 : 0) - (a.side ? 1 : 0)).map(b => ribbon(steps(b.v0, b.v1, 70).map(v => [b.x(v), Y(v)]), b.w, 1.2, b.i === 2 && !b.side ? 1.25 : 1.1));
+      const grain = [-.32, -.14, .05, .22, .36].map((o, n) => 'M' + steps(LO + 60 + n * 45, 1150 + n * 130, 24).map(v => `${f1(stem(v) + o * (small ? 36 : 64) * Math.pow(1 - (v - LO) / (TOP - LO), 1.25))} ${f1(Y(v))}`).join('L')).join('');
+
+      // robots on the trunk; ones of about the same rating stand side by side
+      const bs = small ? 4.6 : 6.9, bots = [];
+      pts.forEach(p => { const y = Y(p.g.r); const mid = stem(p.g.r); let x = mid;
+        for (let k = 0; k < 40; k++) { x = mid + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * bs * .8; if (!bots.some(b => Math.abs(b.x - x) < bs * 2.35 && Math.abs(b.y - y) < bs * 2.1)) break; }
+        bots.push({ p, x, y }); });
+      const names = [];
+      bots.slice(0, small ? 1 : 3).forEach((b, i) => { const side = i % 2 ? 1 : -1, t = b.p.o.r.name.replace(' (as policy)', ''), w = t.length * 7 + 14;
+        names.push({ t, side, x: b.x + side * (bs + 7), y: b.y, x0: side < 0 ? b.x - w - bs : b.x, x1: side < 0 ? b.x : b.x + w + bs }); });
+
+      // leaves: as near their limb as they can sit without touching
+      const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7), put = [];
+      [...tasks].sort((a, b) => a.d - b.d || hash(a.id) - hash(b.id)).forEach(t => {
+        const h = hash(t.id), up = t.s === 'bud' ? (h % 100) * 1.6 : 0; let best = null;
+        for (const dy of t.s === 'bud' ? [0, -gapPx, -2 * gapPx, gapPx] : [0, -4, 4, -8, 8, -12, 12]) {
+          const y = Math.max(L + 2, Y(t.d + up) + dy), lx = limbX(t.fam, V(y));
+          const at = grown(t.fam).map(b => b.x(V(y)));
+          for (let k = 0; k < 90; k++) {
+            const x = at[k % at.length] + ((Math.floor(k / at.length) + h) % 2 ? 1 : -1) * (.45 + Math.floor(k / at.length) * .5) * gapPx, cost = Math.min(...at.map(a => Math.abs(x - a))) + Math.abs(dy) * 1.5;
+            if (best && cost >= best.cost) continue;
+            if (x < L || x > W - L || Math.abs(x - stem(V(y))) < clear || put.some(q => Math.hypot(q.x - x, q.y - y) < gapPx) || names.some(n => x > n.x0 - 6 && x < n.x1 + 6 && Math.abs(y - n.y) < 14)) continue;
+            best = { x, y, cost };
+          }
+        }
+        if (!best) return;
+        // the twig leaves the nearest bough a little lower down; the leaf points the way its twig was growing
+        const v = V(best.y), b = nearest(t.fam, best.x, v), w = Math.max(b.v0, Math.min(b.v1, v) - 40 - Math.abs(best.x - b.x(v)) * 2.2 / k), x0 = b.x(w), y0 = Y(w), dx = best.x - x0;
+        const a = Math.max(-78, Math.min(78, Math.atan2(dx, Math.max(6, y0 - best.y)) * 57.3 * 1.15)) + (h % 31) - 15;
+        put.push({ t, ...best, a, sh: h % 3, k: .88 + (h % 25) / 100, twig: `M${f1(x0)} ${f1(y0)}Q${f1(x0 + dx * .35)} ${f1(best.y + (y0 - best.y) * .3)} ${f1(best.x)} ${f1(best.y + L * .2)}` });
+      });
+      const leaf = `M0 ${f1(L * .5)}C${f1(-L * .5)} ${f1(L * .22)} ${f1(-L * .4)} ${f1(-L * .3)} 0 ${f1(-L * .56)}C${f1(L * .4)} ${f1(-L * .3)} ${f1(L * .5)} ${f1(L * .22)} 0 ${f1(L * .5)}Z`, vein = `M0 ${f1(L * .5)}V${f1(-L * .3)}`;
+      const bud = `M0 ${f1(L * .42)}C${f1(-L * .36)} ${f1(L * .3)} ${f1(-L * .3)} ${f1(-L * .12)} 0 ${f1(-L * .5)}C${f1(L * .3)} ${f1(-L * .12)} ${f1(L * .36)} ${f1(L * .3)} 0 ${f1(L * .42)}Z`, sepal = `M${f1(-L * .26)} ${f1(L * .16)}Q0 ${f1(L * .66)} ${f1(L * .26)} ${f1(L * .16)}Q0 ${f1(L * .34)} ${f1(-L * .26)} ${f1(L * .16)}Z`;
+      const shape = q => q.t.s === 'bud' ? `<circle class="tr-halo" r="${f1(L * .95)}" fill="url(#tr-budglow)"/><g transform="rotate(${f1(q.a * .6)})"><path class="tr-fill" d="${bud}"/><path class="tr-sepal" d="${sepal}"/></g>`
+        : `<g transform="rotate(${f1(q.a)}) scale(${q.k})"><path class="tr-fill sh${q.sh}" d="${leaf}"/><path class="tr-vein" d="${vein}"/></g>`;
+      const shoots = boughs.filter(b => !b.side || !small).map(b => { const x = b.x(b.v1), y = Y(b.v1), lean = (x - b.x(b.v1 - 120)) * .5, h = small ? .6 : 1; return (b.side ? [0] : [-1, 0, 1]).map(n => `<path d="M${f1(x)} ${f1(y - 4)}q${f1((lean + n * 3) * h)} ${-12 * h} ${f1((lean * 2 + n * 15) * h)} ${-(b.side ? 16 : n ? 24 : 32) * h}"/>`).join(''); }).join('');
+      // scenery: decoration only, drawn from a fixed seed
+      let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      const stars = Array.from({ length: small ? 36 : 80 }, () => `<circle cx="${f1(rnd() * W)}" cy="${f1(rnd() * base * .86)}" r="${f1(.4 + rnd() * .8)}" opacity="${(.15 + rnd() * .5).toFixed(2)}"/>`).join('');
+      const mist = boughs.filter(b => b.i !== 2 || b.side).flatMap(b => [1550, 1850, 2150].map(v => `<ellipse cx="${f1(cx + (b.x(v) - cx) * .8)}" cy="${f1(Y(v))}" rx="${f1((100 + rnd() * 40) * k + 12)}" ry="${f1(78 + rnd() * 26)}" fill="url(#tr-mist${v > 2000 ? 1 : 0})"/>`)).join('');
+      const hill = (x, lift, bend) => base + lift + bend * Math.pow((x - cx) / (W / 2), 2);
+      const grass = Array.from({ length: small ? 110 : 300 }, () => { const x = rnd() * W, y = hill(x, 4, 16) + rnd() * 5, h = 3 + rnd() * 7; return `M${f1(x)} ${f1(y)}q${f1((rnd() - .5) * 3)} ${f1(-h * .6)} ${f1((rnd() - .5) * 8)} ${f1(-h)}`; }).join('');
+      const flies = Array.from({ length: small ? 6 : 13 }, () => `<circle cx="${f1(W * (.08 + rnd() * .84))}" cy="${f1(base * (.5 + rnd() * .46))}" r="${f1(1.1 + rnd())}" style="--t:${f1(4 + rnd() * 5)}s;--w:-${f1(rnd() * 8)}s"/>`).join('');
+      const tw = small ? 18 : 32, y0 = base - 46, foot = `<path d="M${f1(stem(V(y0 - 14)) - tw * .9)} ${y0 - 14}C${f1(cx - tw * 1.02)} ${base - 18} ${f1(cx - tw * 1.2)} ${base} ${f1(cx - tw * 1.75)} ${base + 9}Q${cx} ${base + 15} ${f1(cx + tw * 1.75)} ${base + 9}C${f1(cx + tw * 1.2)} ${base} ${f1(cx + tw * 1.02)} ${base - 18} ${f1(stem(V(y0 - 14)) + tw * .9)} ${y0 - 14}Z"/>`, roots = [[-1, 3.1, 11], [-1, 1.9, 17], [1, 2.8, 12], [1, 1.6, 18]].map(([d, l, dip]) => `<path d="M${f1(cx + d * tw * .1)} ${y0}C${f1(cx + d * tw * .95)} ${f1(base - 14)} ${f1(cx + d * tw * 1.3)} ${f1(base + 2)} ${f1(cx + d * tw * l)} ${f1(base + dip)}C${f1(cx + d * tw * 1.4)} ${f1(base + dip * .75)} ${f1(cx + d * tw * .5)} ${f1(base + 10)} ${f1(cx - d * tw * .5)} ${f1(base + 8)}Z"/>`).join('');
+
+      const key = [state.track, state.fw, state.type, W].join('|'), anim = key !== gapKey && !reduceMotion;
       gapKey = key;
-      const svg = `<svg class="tg${anim ? ' anim' : ''}" viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" role="img" aria-label="Target chart: ${esc(col.label)} success rate of ${pts.length} ranked policies, where the centre is 100 percent. The best is ${esc(best.o.r.name)} at ${f1(best.c.rate)} percent. The table below holds the same numbers.">
-        <defs><radialGradient id="tg-glow"><stop offset="0" stop-color="#72e0d2" stop-opacity=".5"/><stop offset=".35" stop-color="#72e0d2" stop-opacity=".1"/><stop offset="1" stop-color="#72e0d2" stop-opacity="0"/></radialGradient></defs>
-        <circle cx="${cx}" cy="${cy}" r="${rad(50)}" fill="url(#tg-glow)"/>
-        ${[25, 50, 75].map(v => `<circle class="tg-ring" cx="${cx}" cy="${cy}" r="${f1(rad(v))}"/>`).join('')}
-        <circle class="tg-rim" cx="${cx}" cy="${cy}" r="${R}"/>
-        <circle class="tg-best" cx="${cx}" cy="${cy}" r="${f1(rad(best.c.rate))}"/>
-        ${secs.map(z => { const mid = (z.a0 + z.a1) / 2, [x, y] = xy(mid, R + 15), c = Math.cos(mid * Math.PI / 180);
-          return `<path class="tg-sec" d="${arc(z.a0, z.a1, R + 5)}" style="stroke:${TYPE_COLOR[z.t]}"/><text class="tg-sec-l" x="${f1(x)}" y="${f1(y + 4)}" text-anchor="${c > .3 ? 'start' : c < -.3 ? 'end' : 'middle'}">${esc(z.t)}</text>`; }).join('')}
-        ${(S < 400 ? [0, 50] : [0, 25, 50, 75]).map(v => `<text class="tg-ax" x="${cx}" y="${f1(cy + rad(v) + (v ? 4 : 17))}" text-anchor="middle">${v}%</text>`).join('')}
-        ${marks.map(m => { const r = m.p.o.r, v = m.p.c.rate, [x0, y0] = xy(m.deg, R), [x, y] = xy(m.deg, rad(v)), picked = state.cmp.includes(r.id);
-          return `<g class="g-dot${m.p === best ? ' is-lead' : ''}${picked ? ' is-picked' : ''}" data-gid="${r.id}" tabindex="0" role="button" aria-label="${esc(r.name)}, ${esc(col.label)} ${f1(v)} percent" style="--c:${TYPE_COLOR[r.type] || '#9fb1bd'};--dx:${f1(x0 - x)}px;--dy:${f1(y0 - y)}px">
-            <line class="tg-hit" x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x)}" y2="${f1(y)}"/><line class="tg-spoke" x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x)}" y2="${f1(y)}"/>
-            <circle cx="${f1(x)}" cy="${f1(y)}" r="${dotR}"/></g>`; }).join('')}
-        ${marks.filter(m => (S < 400 ? m.p === best : m.lead)).map(m => { const v = m.p.c.rate, c = Math.cos(m.deg * Math.PI / 180), sn = Math.sin(m.deg * Math.PI / 180), [dx, dy] = xy(m.deg, rad(v));
-          // near the top or bottom the name sits just inside the dot and runs away from the vertical axis; at the sides it runs inward
-          const polar = Math.abs(sn) > .7, x = polar ? dx + (c >= 0 ? -4 : 4) : dx - Math.sign(c) * (dotR + 8), y = polar ? dy - sn * (dotR + 15) + 4 : dy + 4;
-          return `<text class="tg-name" x="${f1(x)}" y="${f1(y)}" text-anchor="${polar ? (c >= 0 ? 'start' : 'end') : c > 0 ? 'end' : 'start'}">${esc(m.p.o.r.name)}${S < 400 ? '' : ` <tspan>${f1(v)}%</tspan>`}</text>`; }).join('')}
-        <circle class="tg-core" cx="${cx}" cy="${cy}" r="5"/>
-        <text class="tg-goal" x="${cx}" y="${cy + 24}" text-anchor="middle">100%</text>${S < 400 ? '' : `<text class="tg-goal-s" x="${cx}" y="${cy + 39}" text-anchor="middle">every task solved</text>`}
+      const lead = pts[0], open = tasks.filter(t => inFam(t) && t.s === 'open').length, buds = tasks.filter(t => inFam(t) && t.s === 'bud').length, all = tasks.filter(inFam).length;
+      const svg = `<svg class="tree${anim ? ' anim' : ''}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="Task tree. ${all} tasks are leaves, higher when harder; ${pts.length} methods climb as high as their rating. The highest is ${esc(lead.o.r.name)} at ${lead.g.r}. ${buds} tasks have not been solved by any method.">
+        <defs><linearGradient id="tr-bark" gradientUnits="userSpaceOnUse" x1="0" y1="${base}" x2="0" y2="${Y(TOP)}"><stop offset="0" stop-color="#7d6150"/><stop offset=".45" stop-color="#6a5650"/><stop offset="1" stop-color="#6d6592"/></linearGradient>
+        <linearGradient id="tr-side" gradientUnits="userSpaceOnUse" x1="${cx - tw}" y1="0" x2="${cx + tw}" y2="0"><stop offset="0" stop-color="#ffe2c0" stop-opacity=".2"/><stop offset=".4" stop-color="#ffe2c0" stop-opacity="0"/><stop offset="1" stop-color="#0a0f18" stop-opacity=".45"/></linearGradient>
+        <radialGradient id="tr-glow"><stop offset="0" stop-color="#5fd6c6" stop-opacity=".2"/><stop offset=".55" stop-color="#5a6fb8" stop-opacity=".08"/><stop offset="1" stop-color="#5a6fb8" stop-opacity="0"/></radialGradient>
+        <radialGradient id="tr-budglow"><stop offset="0" stop-color="#c9bbff" stop-opacity=".42"/><stop offset="1" stop-color="#c9bbff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="tr-bud" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8d7cdc"/><stop offset="1" stop-color="#eadfff"/></linearGradient>
+        ${[['#2fa897', '#74e3d1'], ['#279a8c', '#5fd4c4'], ['#3bb29b', '#97eed4']].map(([a, b], n) => `<linearGradient id="tr-leaf${n}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')}
+        <linearGradient id="tr-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#235149"/><stop offset="1" stop-color="#0e1821" stop-opacity="0"/></linearGradient>
+        <linearGradient id="tr-fade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".22" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+        <linearGradient id="tr-lowg" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${base - 130}" y2="${base - 14}"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="tr-low" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#tr-lowg)"/></mask>
+        <mask id="tr-soft"><rect width="${W}" height="${H}" fill="url(#tr-fade)"/></mask>
+        ${['#38b3a3', '#8f86d6'].map((c, n) => `<radialGradient id="tr-mist${n}"><stop offset="0" stop-color="${c}" stop-opacity=".6"/><stop offset=".5" stop-color="${c}" stop-opacity=".22"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}</defs>
+        <g class="tr-scene" aria-hidden="true"><ellipse cx="${cx}" cy="${Y(1950)}" rx="${W * .5}" ry="${H * .46}" fill="url(#tr-glow)"/>
+        <g fill="#dfe9ff">${stars}</g><g mask="url(#tr-soft)"><g opacity=".2">${mist}</g></g>
+        <g mask="url(#tr-soft)"><path d="M0 ${H}V${hill(0, -8, 4)}Q${W * .28} ${base - 26} ${cx} ${base - 4}T${W} ${hill(W, -10, 4)}V${H}Z" fill="#17343a" opacity=".55"/><path d="M0 ${H}V${base + 20}Q${cx} ${base - 12} ${W} ${base + 20}V${H}Z" fill="url(#tr-ground)"/><path class="tr-grass" d="${grass}"/></g>
+        <g class="tr-shoot">${shoots}</g></g>
+        <g class="tr-twig">${put.map(q => `<path d="${q.twig}"/>`).join('')}</g>
+        <g fill="url(#tr-bark)">${limbs.map(d => `<path d="${d}"/>`).join('')}${foot}${roots}</g><path d="${limbs[limbs.length - 3]}" fill="url(#tr-side)" mask="url(#tr-low)"/><path class="tr-grain" d="${grain}"/>
+        <g>${put.map(q => `<a href="tasks.html#${q.t.id}" tabindex="-1" class="tr-leaf is-${q.t.s}${inFam(q.t) ? '' : ' is-off'}" data-leaf="${q.t.id}" transform="translate(${f1(q.x)} ${f1(q.y)})" style="--d:${f1((base - q.y) / base * 900)}ms"><circle class="tr-hit" r="${gapPx * .58}"/><g class="tr-sway" style="--w:-${q.sh * 1.7 + q.x % 3}s">${shape(q)}</g></a>`).join('')}</g>
+        <g class="tr-fly" aria-hidden="true">${flies}</g>
+        <line class="tr-reach" x1="8" x2="${W - 8}" y1="0" y2="0" hidden/>
+        ${[...bots].reverse().map(b => { const r = b.p.o.r;
+          return `<g class="g-dot tr-bot${b.p === lead ? ' is-lead' : ''}${state.cmp.includes(r.id) ? ' is-picked' : ''}" data-gid="${r.id}" data-y="${f1(b.y)}" tabindex="0" role="button" aria-label="${esc(r.name)}, rating ${b.p.g.r}" transform="translate(${f1(b.x)} ${f1(b.y)})" style="--c:${TYPE_COLOR[r.type] || '#9fb1bd'};--dy:${f1(base - b.y)}px"><g><circle class="tr-hit" r="${bs * 1.5}"/><path class="tr-ant" d="M0 ${-bs * .8}V${-bs * 1.35}"/><circle class="tr-tip" cy="${-bs * 1.45}" r="${bs * .24}"/><rect class="tr-ear" x="${-bs * 1.18}" y="${-bs * .3}" width="${bs * 2.36}" height="${bs * .62}" rx="${bs * .22}"/><rect class="tr-head" x="${-bs}" y="${-bs * .85}" width="${bs * 2}" height="${bs * 1.7}" rx="${bs * .55}"/><rect class="tr-face" x="${-bs * .72}" y="${-bs * .5}" width="${bs * 1.44}" height="${bs * .98}" rx="${bs * .38}"/><circle class="tr-eye" cx="${-bs * .32}" r="${bs * .19}"/><circle class="tr-eye" cx="${bs * .32}" r="${bs * .19}"/></g></g>`; }).join('')}
+        ${names.map(n => `<text class="tr-name" x="${f1(n.x)}" y="${f1(n.y + 4)}" text-anchor="${n.side < 0 ? 'end' : 'start'}">${esc(n.t)}</text>`).join('')}
       </svg>`;
-      const read = p => { const r = p.o.r; return `<small>${p === best ? 'Closest to the centre' : `Rank ${pts.indexOf(p) + 1} of ${pts.length}`}</small>
-        <b>${f1(p.c.rate)}<i>%</i></b>
+
+      const n1 = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, where = col.fam === undefined ? '' : ` in ${esc(col.label)}`;
+      const home = `<small>Reached so far${where}</small><b>${open}<i>leaves</i></b><p>Tasks that at least one method solves in half its tries or more.</p>
+        <p><b>${n1(buds, 'bud')}</b> no method has opened yet, and harder tasks are still being added.</p>`;
+      const read = p => { const r = p.o.r, n = tasks.filter(t => inFam(t) && t.half.includes(r.id)).length;
+        return `<small>Rating ${p.g.r} · ${p === lead ? 'highest climber' : `number ${pts.indexOf(p) + 1} of ${pts.length}`}</small><b>${n}<i>${n === 1 ? 'leaf' : 'leaves'}</i></b>
         <span class="tg-who">${r.logo ? `<img class="lb-logo" src="static/img/orgs/${r.logo}.png" alt="" width="18" height="18">` : ''}${esc(r.name)}<em style="--c:${TYPE_COLOR[r.type] || '#9fb1bd'}">${esc(r.type)}</em></span>
-        <div class="tg-bar"><i style="width:${Math.max(.6, p.c.rate)}%"></i></div>
-        <p><b>${(100 - p.c.rate).toFixed(0)} points</b> from the centre</p>`; };
+        <p>${p.c ? `Succeeds in <b>${f1(p.c.rate)}%</b> of its episodes${where}. ` : ''}The lit leaves are the tasks it solves in half its tries or more.</p>`; };
+      const readLeaf = t => { const n = t.half.filter(p => ids.has(p)).length; return `<small>${esc(FAM[t.fam])} · ${t.id}</small><q>${esc(t.text)}</q>
+        <p>${t.s === 'bud' ? '<b>No method has solved it yet.</b>' : t.s === 'part' ? 'Solved now and then, but <b>by no method in half its tries</b>.' : `<b>${n1(n, 'method')}</b> ${n === 1 ? 'solves' : 'solve'} it in half ${n === 1 ? 'its' : 'their'} tries or more.`}</p><p>Difficulty ${t.s === 'bud' ? 'at least ' : ''}${t.d}</p>`; };
       box.classList.toggle('stack', stack);
-      box.innerHTML = `${svg}<div class="tg-side">
-        <div class="tg-pick"><small>Showing</small><div>${cols.map(c => `<button type="button" data-sort="${c.k}" aria-pressed="${c === col}">${esc(c.label)}</button>`).join('')}</div></div>
-        <div class="tg-read" id="tg-read" aria-live="polite">${read(best)}</div>
-        <div class="tg-legend">${types.map(t => `<span><i style="background:${TYPE_COLOR[t]}"></i>${esc(t)}</span>`).join('')}<span class="tg-how">hover a spoke to read it · click to compare</span></div>
+      box.innerHTML = `<div class="tr-plot">${svg}<span class="tr-up">New, harder tasks grow here</span>${small ? '' : ends.map((x, i) => `<button type="button" class="tr-limb" data-sort="f${i}" aria-pressed="${col.fam === i}" style="left:${f1(x)}px">${esc(FAM[i])}</button>`).join('')}</div><div class="tg-side">
+        <div class="tg-pick"><small>Limb</small><div>${cols.map(c => `<button type="button" data-sort="${c.k}" aria-pressed="${c === col}">${c.k === 'overall' ? 'Whole tree' : esc(c.label)}</button>`).join('')}</div></div>
+        <div class="tg-read" id="tg-read" aria-live="polite">${home}</div>
+        <div class="tg-legend tr-key"><span><svg viewBox="-8 -8 16 16" class="is-open"><path d="M0 7C-7 3-6-4 0-7C6-4 7 3 0 7Z"/></svg>Reached</span><span><svg viewBox="-8 -8 16 16" class="is-part"><path d="M0 7C-7 3-6-4 0-7C6-4 7 3 0 7Z"/></svg>Solved now and then</span><span><svg viewBox="-8 -8 16 16" class="is-bud"><path d="M0 7C-5 3-4-4 0-7C4-4 5 3 0 7Z"/></svg>Not solved yet</span>
+          <span class="tg-how"></span>${types.map(t => `<span><i style="background:${TYPE_COLOR[t]};border-radius:3px"></i>${esc(t)}</span>`).join('')}<span class="tg-how">${matchMedia("(hover: none)").matches ? "Tap" : "Hover over"} a robot to see its leaves, or a leaf to see its task.</span></div>
       </div>`;
-      box._read = id => { const p = id && pts.find(q => q.o.r.id === id); $('#tg-read').innerHTML = read(p || best); };
+      const byId = Object.fromEntries(tasks.map(t => [t.id, t])), leaves = $$('.tr-leaf', box), reach = $('.tr-reach', box);
+      box._read = (id, leafId) => { const p = id && pts.find(q => q.o.r.id === id), t = leafId && byId[leafId];
+        leaves.forEach(l => l.classList.toggle('is-hot', !!(p && byId[l.dataset.leaf].half.includes(id)) || l.dataset.leaf === leafId));
+        reach.toggleAttribute('hidden', !p); if (p) reach.setAttribute('transform', `translate(0 ${f1(Y(p.g.r))})`);
+        $('#tg-read').innerHTML = p ? read(p) : t ? readLeaf(t) : home; };
     };
 
     // Compare: up to three ticked policies, one small panel per column, all on one shared scale.
@@ -1192,9 +1271,12 @@
     addEventListener('scroll', hideTip, { passive: true, capture: true });
     addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
 
-    // Target chart: hover or focus reads a policy out in the side panel, click ticks it for comparison.
+    // Task tree: hover or focus reads a policy out in the side panel, click ticks it for comparison.
     const gap = $('#lb-gap');
     const lit = id => { $$('.g-dot', gap).forEach(d => d.classList.toggle('is-lit', id !== null && d.dataset.gid === id)); gap.classList.toggle('has-lit', id !== null); if (gap._read) gap._read(id); };
+    const leafOf = e => e.target.closest && e.target.closest('.tr-leaf');
+    gap.addEventListener('pointerover', e => { const l = leafOf(e); if (l) gap._read(null, l.dataset.leaf); });
+    gap.addEventListener('pointerout', e => { if (leafOf(e)) gap._read(null); });
     const dotOf = e => e.target.closest && e.target.closest('.g-dot');
     gap.addEventListener('pointerover', e => { const d = dotOf(e); if (d) lit(d.dataset.gid); });
     gap.addEventListener('pointerout', e => { if (dotOf(e)) lit(null); });
@@ -1204,6 +1286,7 @@
     gap.addEventListener('click', e => { const d = dotOf(e); if (d) return toggleCmp(d.dataset.gid); const b = e.target.closest('button[data-sort]'); if (b) { state.sort = b.dataset.sort; render(); } });
     gap.addEventListener('keydown', e => { const d = dotOf(e); if (d && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggleCmp(d.dataset.gid); } });
     let gapW = 0;
+    new IntersectionObserver(es => gap.classList.toggle('is-away', !es[es.length - 1].isIntersecting)).observe(gap);
     if ($('#lb-time')) new ResizeObserver(() => { if (timeW && Math.abs($('#lb-time').clientWidth - timeW) > 8) renderTime(); }).observe($('#lb-time'));
     new ResizeObserver(() => { const w = gap.clientWidth; if (lastGap && Math.abs(w - gapW) > 8) { gapW = w; renderGap(...lastGap); } }).observe(gap);
 
