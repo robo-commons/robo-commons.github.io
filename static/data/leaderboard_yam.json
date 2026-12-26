@@ -134,8 +134,8 @@
      "se": 139
     },
     "yam_abc": {
-     "r": 1435,
-     "se": 45
+     "r": 1393,
+     "se": 44
     }
    },
    "name": "ABC-DiT",
@@ -262,8 +262,8 @@
      "se": 65
     },
     "yam_abc": {
-     "r": 1359,
-     "se": 48
+     "r": 1316,
+     "se": 47
     }
    },
    "name": "ABC-VLA",
@@ -287,7 +287,7 @@
   {
    "id": "dreamzero_yam@yam",
    "track": "yam",
-   "status": "partial",
+   "status": "complete",
    "paper": false,
    "in_paper": false,
    "scores": {
@@ -364,7 +364,7 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 37
+      "eps": 40
      },
      {
       "rate": 0.0,
@@ -376,13 +376,13 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 232
+      "eps": 235
      }
     ]
    },
    "tasks": {
     "yam_molmoact2": 47,
-    "yam_abc": 46
+    "yam_abc": 47
    },
    "rating": {
     "yam_molmoact2": {
@@ -390,7 +390,7 @@
      "se": 97
     },
     "yam_abc": {
-     "r": 644,
+     "r": 596,
      "se": 205
     }
    },
@@ -401,7 +401,12 @@
    "url": "https://huggingface.co/robocurve/dreamzero-yam-molmoact2",
    "released": "2026-08",
    "note": "fine-tuned on MolmoAct2-BimanualYAM data",
-   "extra": []
+   "extra": [
+    [
+     "Raiden-Sim, 9 tasks",
+     "0 of 45 episodes"
+    ]
+   ]
   },
   {
    "id": "flexpi_pretrain@yam",
@@ -509,7 +514,7 @@
      "se": 97
     },
     "yam_abc": {
-     "r": 640,
+     "r": 596,
      "se": 205
     }
    },
@@ -637,7 +642,7 @@
      "se": 210
     },
     "yam_abc": {
-     "r": 640,
+     "r": 596,
      "se": 205
     }
    },
@@ -765,7 +770,7 @@
      "se": 210
     },
     "yam_abc": {
-     "r": 640,
+     "r": 596,
      "se": 205
     }
    },
@@ -893,7 +898,7 @@
      "se": 210
     },
     "yam_abc": {
-     "r": 640,
+     "r": 596,
      "se": 205
     }
    },
@@ -1021,7 +1026,7 @@
      "se": 210
     },
     "yam_abc": {
-     "r": 955,
+     "r": 911,
      "se": 96
     }
    },
@@ -1149,7 +1154,7 @@
      "se": 139
     },
     "yam_abc": {
-     "r": 806,
+     "r": 762,
      "se": 137
     }
    },
@@ -1277,7 +1282,7 @@
      "se": 210
     },
     "yam_abc": {
-     "r": 640,
+     "r": 596,
      "se": 205
     }
    },
@@ -1405,7 +1410,7 @@
      "se": 210
     },
     "yam_abc": {
-     "r": 640,
+     "r": 596,
      "se": 205
     }
    },
@@ -1533,7 +1538,7 @@
      "se": 210
     },
     "yam_abc": {
-     "r": 640,
+     "r": 596,
      "se": 205
     }
    },
@@ -1661,7 +1666,7 @@
      "se": 210
     },
     "yam_abc": {
-     "r": 640,
+     "r": 596,
      "se": 205
     }
    },
@@ -1789,8 +1794,8 @@
      "se": 60
     },
     "yam_abc": {
-     "r": 1098,
-     "se": 71
+     "r": 1054,
+     "se": 70
     }
    },
    "name": "MolmoAct2-BimanualYAM",
@@ -1917,8 +1922,8 @@
      "se": 139
     },
     "yam_abc": {
-     "r": 1312,
-     "se": 50
+     "r": 1269,
+     "se": 49
     }
    },
    "name": "MolmoAct2 (ABC-130k)",
@@ -2045,8 +2050,8 @@
      "se": 42
     },
     "yam_abc": {
-     "r": 2304,
-     "se": 56
+     "r": 2269,
+     "se": 54
     }
    },
    "name": "Ora",
@@ -2173,8 +2178,8 @@
      "se": 58
     },
     "yam_abc": {
-     "r": 1414,
-     "se": 46
+     "r": 1372,
+     "se": 44
     }
    },
    "name": "π0.5 (ABC-130k)",
@@ -2301,8 +2306,8 @@
      "se": 112
     },
     "yam_abc": {
-     "r": 1144,
-     "se": 65
+     "r": 1100,
+     "se": 64
     }
    },
    "name": "π0.5 (ABC-130k, 20k steps)",
@@ -2429,7 +2434,7 @@
      "se": 210
     },
     "yam_abc": {
-     "r": 955,
+     "r": 911,
      "se": 96
     }
    },
@@ -2557,8 +2562,8 @@
      "se": 87
     },
     "yam_abc": {
-     "r": 1144,
-     "se": 65
+     "r": 1100,
+     "se": 64
     }
    },
    "name": "π0.5 (200k steps)",
@@ -2685,7 +2690,7 @@
      "se": 210
     },
     "yam_abc": {
-     "r": 640,
+     "r": 596,
      "se": 205
     }
    },
@@ -2813,8 +2818,8 @@
      "se": 97
     },
     "yam_abc": {
-     "r": 1122,
-     "se": 68
+     "r": 1078,
+     "se": 67
     }
    },
    "name": "π0.5 (RoboColosseum)",
@@ -2941,8 +2946,8 @@
      "se": 65
     },
     "yam_abc": {
-     "r": 1229,
-     "se": 56
+     "r": 1185,
+     "se": 55
     }
    },
    "name": "π0.5 (robocurve)",
@@ -3092,16 +3097,16 @@
    "scores": {
     "yam_molmoact2": [
      {
-      "rate": 2.7,
-      "se": 2.7,
+      "rate": 2.5,
+      "se": 2.5,
       "succ": 1,
-      "eps": 37
+      "eps": 40
      },
      {
-      "rate": 8.7,
-      "se": 5.9,
+      "rate": 5.4,
+      "se": 3.7,
       "succ": 2,
-      "eps": 23
+      "eps": 37
      },
      {
       "rate": 28.6,
@@ -3116,10 +3121,10 @@
       "eps": 40
      },
      {
-      "rate": 23.1,
-      "se": 11.7,
-      "succ": 3,
-      "eps": 13
+      "rate": 15.6,
+      "se": 6.4,
+      "succ": 5,
+      "eps": 32
      },
      {
       "rate": 22.5,
@@ -3128,10 +3133,10 @@
       "eps": 40
      },
      {
-      "rate": 24.5,
-      "se": 3.1,
-      "succ": 46,
-      "eps": 188
+      "rate": 21.4,
+      "se": 2.7,
+      "succ": 48,
+      "eps": 224
      }
     ],
     "yam_abc": [
@@ -3160,10 +3165,10 @@
       "eps": 40
      },
      {
-      "rate": 46.2,
-      "se": 8.0,
+      "rate": 45.0,
+      "se": 7.9,
       "succ": 18,
-      "eps": 39
+      "eps": 40
      },
      {
       "rate": 32.5,
@@ -3172,21 +3177,21 @@
       "eps": 40
      },
      {
-      "rate": 35.5,
+      "rate": 35.3,
       "se": 3.1,
       "succ": 83,
-      "eps": 234
+      "eps": 235
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 32,
-    "yam_abc": 46
+    "yam_molmoact2": 41,
+    "yam_abc": 47
    },
    "rating": {
     "yam_abc": {
-     "r": 1677,
-     "se": 41
+     "r": 1637,
+     "se": 39
     }
    },
    "name": "Versal-16B",
@@ -3199,14 +3204,14 @@
    "extra": [
     [
      "ABC Sim, 16 tasks",
-     "16% (13 of 80) on the ABC station"
+     "4% (3 of 80) on the MolmoAct2 station, 16% (13 of 80) on the ABC station"
     ]
    ]
   },
   {
    "id": "versal4b@yam",
    "track": "yam",
-   "status": "partial",
+   "status": "complete",
    "paper": false,
    "in_paper": false,
    "scores": {
@@ -3262,10 +3267,10 @@
       "eps": 40
      },
      {
-      "rate": 5.1,
-      "se": 3.5,
+      "rate": 5.0,
+      "se": 3.4,
       "succ": 2,
-      "eps": 39
+      "eps": 40
      },
      {
       "rate": 11.4,
@@ -3280,10 +3285,10 @@
       "eps": 40
      },
      {
-      "rate": 28.1,
-      "se": 7.9,
-      "succ": 9,
-      "eps": 32
+      "rate": 27.5,
+      "se": 7.1,
+      "succ": 11,
+      "eps": 40
      },
      {
       "rate": 25.0,
@@ -3292,21 +3297,25 @@
       "eps": 40
      },
      {
-      "rate": 23.5,
+      "rate": 23.4,
       "se": 2.8,
-      "succ": 53,
-      "eps": 226
+      "succ": 55,
+      "eps": 235
      }
     ]
    },
    "tasks": {
     "yam_molmoact2": 47,
-    "yam_abc": 42
+    "yam_abc": 47
    },
    "rating": {
     "yam_molmoact2": {
      "r": 1580,
      "se": 44
+    },
+    "yam_abc": {
+     "r": 1505,
+     "se": 41
     }
    },
    "name": "Versal-4B",
@@ -3321,7 +3330,7 @@
   {
    "id": "versal9b@yam",
    "track": "yam",
-   "status": "partial",
+   "status": "complete",
    "paper": false,
    "in_paper": false,
    "scores": {
@@ -3377,10 +3386,10 @@
       "eps": 40
      },
      {
-      "rate": 18.9,
-      "se": 6.4,
+      "rate": 17.5,
+      "se": 6.0,
       "succ": 7,
-      "eps": 37
+      "eps": 40
      },
      {
       "rate": 31.4,
@@ -3395,10 +3404,10 @@
       "eps": 40
      },
      {
-      "rate": 38.2,
-      "se": 8.3,
-      "succ": 13,
-      "eps": 34
+      "rate": 40.0,
+      "se": 7.7,
+      "succ": 16,
+      "eps": 40
      },
      {
       "rate": 25.0,
@@ -3407,21 +3416,25 @@
       "eps": 40
      },
      {
-      "rate": 29.6,
+      "rate": 29.8,
       "se": 3.0,
-      "succ": 67,
-      "eps": 226
+      "succ": 70,
+      "eps": 235
      }
     ]
    },
    "tasks": {
     "yam_molmoact2": 47,
-    "yam_abc": 41
+    "yam_abc": 47
    },
    "rating": {
     "yam_molmoact2": {
      "r": 1592,
      "se": 44
+    },
+    "yam_abc": {
+     "r": 1579,
+     "se": 40
     }
    },
    "name": "Versal-9B",
@@ -3544,7 +3557,7 @@
      "se": 210
     },
     "yam_abc": {
-     "r": 640,
+     "r": 596,
      "se": 205
     }
    },
