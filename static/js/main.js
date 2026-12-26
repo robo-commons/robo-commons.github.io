@@ -160,7 +160,11 @@
         if (has('ladder')) buildLadder(byId);
       }
       if (explorer && has('exp-table')) buildExplorer(explorer);
-      if (board) buildLeaderboard(board, explorer);
+      if (board) getJSON('static/data/leaderboard_yam.json').catch(() => null).then(yam => {
+        // The bimanual YAM track has its own tasks, families and stations; the page totals above stay those of the 300 tasks.
+        if (yam) board = { ...board, tracks: [...board.tracks, ...yam.tracks], more: yam.rows };
+        buildLeaderboard(board, explorer);
+      });
     })
     .catch(err => {
       console.error(err);
@@ -771,11 +775,11 @@
   // names, types, affiliations, logos and every score live there). explorer.json supplies the
   // example rollouts, which exist only for the paper's policies.
   const TYPE_NAME = { VLA: 'Vision-language-action model', WAM: 'World action model', Agent: 'Agent: a language model driving the robot, alone or with planning tools' };
-  const FW_COLOR = { kitchen: LANE_COLOR.kitchen, blocks: LANE_COLOR.blocks, libero: LANE_COLOR.libero };
+  const FW_COLOR = { kitchen: LANE_COLOR.kitchen, blocks: LANE_COLOR.blocks, libero: LANE_COLOR.libero, yam_molmoact2: 'var(--blocks)', yam_abc: 'var(--kitchen)' };
 
   function buildLeaderboard(lb, ex) {
-    const FAM = lb.families;                       // five families, then Overall
-    const OVERALL = FAM.length - 1;
+    let FAM = lb.families;                         // the track's families, then Overall (set again by useTrack)
+    let OVERALL = FAM.length - 1;
     const state = { track: 'droid', fw: 'all', type: 'all', q: '', sort: 'overall', policy: null, family: null, open: new Set(), cmp: [] };
     const CMP_MAX = 3;                              // the three series colours below are validated as a set
     const CMP_COLOR = ['#338ced', '#e76624', '#00a888'];
@@ -783,13 +787,16 @@
     const trackOf = id => lb.tracks.find(t => t.id === id);
     if ($('#lb-n')) $('#lb-n').textContent = lb.rows.filter(r => r.status !== 'pending').length;
     if ($('#lb-eps') && lb.episodes) $('#lb-eps').textContent = lb.episodes.total.toLocaleString('en-US');
+    if (lb.more) lb = { ...lb, rows: [...lb.rows, ...lb.more] };
     const exId = r => r.id.replace('@libero', '');
+    const useTrack = () => { FAM = trackOf(state.track).families || lb.families; OVERALL = FAM.length - 1; };
+    const nTasks = id => trackOf(state.track).ntasks || 100;
 
     // #libero, #kitchen, or #blocks/molmoact2/3 (a cell, from the home page table or a shared link).
     const [h0, hp, hf] = location.hash.slice(1).split('/');
     const hTrack = lb.tracks.find(t => t.id === h0 || t.frameworks.some(f => f.id === h0));
     if (hTrack) {
-      state.track = hTrack.id;
+      state.track = hTrack.id; useTrack();
       if (hTrack.frameworks.some(f => f.id === h0) && hTrack.frameworks.length > 1) state.fw = h0;
       const row = lb.rows.find(r => r.track === hTrack.id && exId(r) === hp && r.paper);
       if (row && +hf >= 0 && +hf < FAM.length) { state.policy = row.id; state.family = +hf; if (state.fw === 'all' && hTrack.frameworks.length === 1) state.fw = 'all'; }
@@ -821,6 +828,7 @@
     };
 
     const render = () => {
+      useTrack();
       const tr = trackOf(state.track);
       const both = tr.frameworks.length > 1 && state.fw === 'all';
       const fw = cellFw();
@@ -841,7 +849,7 @@
       if (!byRating && !byRel && !cols.some(c => c.k === state.sort)) state.sort = 'overall';
       const sortCol = byRating ? { k: 'rating', label: 'Rating' } : cols.find(c => c.k === (byRel ? 'overall' : state.sort));
 
-      const full = r => r.status === 'complete' || (fw && r.tasks[fw] >= 99);
+      const full = r => r.status === 'complete' || (fw && r.tasks[fw] >= nTasks() - 1);
       const scored = inTrack.map(r => ({ r, v: scores(r) || (fw ? null : FAM.map(() => null)) })).filter(x => x.v);
       const val = x => { if (byRating) { const g = rating(x.r); return g ? g.r : -1e9; } const c = sortCol.get(x.v, x.r); return c ? c.rate : -1; };
       const ranked = scored.filter(x => full(x.r)).sort((a, b) => val(b) - val(a));
@@ -854,6 +862,7 @@
 
       // Leader strip: the best ranked policy in each column (within the type filter). Selecting one ranks by that column.
       const pool = ranked.filter(x => state.type === 'all' || x.r.type === state.type);
+      $('#lb-leaders').style.setProperty('--n', FAM.length);
       $('#lb-leaders').innerHTML = cols.filter(c => !c.k.startsWith('fw:')).map(c => {
         const best = pool.map(x => ({ x, c: c.get(x.v, x.r) })).filter(o => o.c).sort((a, b) => b.c.rate - a.c.rate)[0];
         if (!best) return '';
@@ -887,7 +896,7 @@
         const rel = r.released ? `${MONTHS[+r.released.slice(5) - 1]} ${r.released.slice(0, 4)}` : '';
         const relcell = `<td class="c-rel">${rel ? `<time datetime="${r.released}">${rel}</time>` : '<span class="v-none">—</span>'}</td>`;
         const rcell = `<td class="num c-rating">${g ? `<span class="v-rating" title="Rating ${g.r} ± ${g.se} (one standard error)">${g.r}<small>± ${g.se}</small></span>` : '<span class="v v-none">—</span>'}</td>`;
-        const need = fw ? 100 : 100 * tr.frameworks.length;
+        const need = fw ? nTasks() : nTasks() * tr.frameworks.length;
         const have = fw ? (r.tasks[fw] || 0) : tr.frameworks.reduce((a, f) => a + (r.tasks[f.id] || 0), 0);
         const logo = r.logo ? `<img class="lb-logo" src="static/img/orgs/${r.logo}.png" alt="" loading="lazy" width="22" height="22">`
           : r.org ? `<span class="lb-logo lb-mono" aria-hidden="true">${esc(r.org.replace(/[^A-Za-z0-9 ]/g, '').split(' ').filter(w => /^[A-Z0-9]/.test(w)).map(w => w[0]).join('').slice(0, 2))}</span>` : '';
@@ -906,7 +915,7 @@
         const order = [OVERALL, ...FAM.keys()].filter((c, i) => i === 0 || c !== OVERALL);
         const lines = tr.frameworks.filter(f => r.scores[f.id]).map(f => {
           const v = r.scores[f.id], eps = v[OVERALL] && v[OVERALL].eps;
-          return `<tr><th scope="row"><span class="lane-dot" style="--c:${FW_COLOR[f.id]}"></span>${esc(f.label.split(' – ').pop())}</th>${order.map(i => cell(v[i])).join('')}<td>${r.tasks[f.id] || 0} / 100</td><td>${eps ? eps.toLocaleString('en-US') : '—'}</td><td>${r.rating && r.rating[f.id] ? `${r.rating[f.id].r}<small> ± ${r.rating[f.id].se}</small>` : '—'}</td></tr>`;
+          return `<tr><th scope="row"><span class="lane-dot" style="--c:${FW_COLOR[f.id]}"></span>${esc(f.label.split(' – ').pop())}</th>${order.map(i => cell(v[i])).join('')}<td>${r.tasks[f.id] || 0} / ${nTasks()}</td><td>${eps ? eps.toLocaleString('en-US') : '—'}</td><td>${r.rating && r.rating[f.id] ? `${r.rating[f.id].r}<small> ± ${r.rating[f.id].se}</small>` : '—'}</td></tr>`;
         }).join('');
         return `<tr class="lb-more"><td colspan="${span}"><div class="lb-more-in">
           <dl class="lb-facts">
@@ -914,6 +923,7 @@
             <div><dt>Affiliation</dt><dd>${esc(r.org || '—')}</dd></div>
             <div><dt>Status</dt><dd>${r.status === 'complete' ? 'Evaluated on every task' : 'Evaluation in progress'}${r.paper ? ' · in the paper (Table II)' : r.in_paper ? ' · in the paper (rerun on the repaired tasks)' : ''}</dd></div>
             ${r.note ? `<div><dt>Evaluation note</dt><dd>${esc(r.note)}</dd></div>` : ''}
+            ${(r.extra || []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
             ${r.url ? `<div><dt>Reference</dt><dd><a href="${r.url}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//, ''))}</a></dd></div>` : ''}
           </dl>
           <div class="lb-break"><table><thead><tr><th>Framework</th>${order.map(i => `<th>${esc(FAM[i])}</th>`).join('')}<th>Tasks</th><th>Episodes</th><th>Rating</th></tr></thead><tbody>${lines}</tbody></table></div>
@@ -923,13 +933,13 @@
         (show.map(row).join('') || `<tr><td class="lb-empty" colspan="${cols.length + 7}">No matching policy here.</td></tr>`) + '</tbody>';
 
       const nR = show.filter(x => x.rank).length, nP = show.length - nR;
-      sub.textContent = `${nR} ranked${nP ? ` · ${nP} in progress` : ''} · ${both ? tr.label : tr.frameworks.find(f => f.id === fw).label} · ranked by ${sortCol.label}${byRel ? ' · sorted by release date' : ''} · success rate (%) and rating, higher is better · updated ${lb.generated}`;
-      $('#lb-cap').innerHTML = (state.track === 'droid'
+      sub.textContent = `${nR} ranked${nP ? ` · ${nP} in progress` : ''} · ${both ? tr.label : tr.frameworks.find(f => f.id === fw).label} · ranked by ${sortCol.label}${byRel ? ' · sorted by release date' : ''} · success rate (%) and rating, higher is better · updated ${tr.generated || lb.generated}`;
+      $('#lb-cap').innerHTML = (tr.caption ? tr.caption + ' ' : state.track === 'droid'
         ? 'DROID-setup checkpoints on a Franka arm, evaluated on the 100 MolmoSpaces Kitchen tasks and the 100 RoboEval Blocks tasks. '
         : 'LIBERO checkpoints, evaluated on the 100 LIBERO tasks. These are different checkpoints from the DROID track, so the two tracks are not comparable. ')
-        + (both ? 'Overall and family scores are the mean of the two frameworks. Pick a framework for standard errors.'
-          : 'Episode-weighted success rate (%) ± binomial standard error' + (lb.results === 'repaired' ? ', on the repaired task versions.' : '. Scores of the policies in the paper are those of its Table II; selecting one of them shows its rollouts.'))
-        + ' Rating is an Elo-style score ± one standard error' + (both ? ', here the mean of the two frameworks' : '') + '; see “How the rating is calculated” below.'
+        + (both ? `Overall and family scores are the mean of the two ${tr.caption ? 'stations. Pick a station' : 'frameworks. Pick a framework'} for standard errors.`
+          : 'Episode-weighted success rate (%) ± binomial standard error' + (tr.caption ? '.' : lb.results === 'repaired' ? ', on the repaired task versions.' : '. Scores of the policies in the paper are those of its Table II; selecting one of them shows its rollouts.'))
+        + ' Rating is an Elo-style score ± one standard error' + (both ? `, here the mean of the two ${tr.caption ? 'stations' : 'frameworks'}` : '') + '; see “How the rating is calculated” below.'
         + ' Released is the month the method or its checkpoint first became public.'
         + ' Rows marked “in progress” are still being evaluated and are not ranked. The <span class="lb-note">i</span> marker gives evaluation notes for a policy.';
       history.replaceState(null, '', '#' + (state.policy && fw ? `${fw}/${exId(lb.rows.find(r => r.id === state.policy))}/${state.family}` : fw && tr.frameworks.length > 1 ? fw : state.track));
@@ -947,6 +957,7 @@
       return v.every(x => x > 0) ? v.reduce((a, x) => a + x, 0) / v.length : null;
     };
     const renderTime = () => {
+      if (axis === 'cost' && !lb.rows.some(r => r.track === state.track && r.cost)) axis = 'time';
       const box = $('#lb-time');
       if (!box) return;
       const wrap = box.closest('.lb-timewrap');
@@ -954,6 +965,7 @@
       const pts = lb.rows.filter(r => r.track === state.track && r.status !== 'pending' && r.released && !r.id.includes('_h2k') && (state.type === 'all' || r.type === state.type))
         .map(r => ({ r, g: rating(r), m: mon(r.released), c: cost(r) })).filter(p => p.g && (axis === 'time' || p.c));
       const byCost = axis === 'cost';
+      $('#lb-time-axis').hidden = !lb.rows.some(r => r.track === state.track && r.cost);   // no cost estimates on the YAM track
       seg($('#lb-time-axis'), [['time', 'Release date'], ['cost', 'Cost per episode']], axis, 'axis');
       $('#lb-time-title').textContent = byCost ? 'What does performance cost?' : 'Progress over time';
       $('#lb-time-sub').textContent = byCost ? 'Each dot is one method, placed by its rating and its estimated cost per episode. The line is the best rating available at each price.' : 'Each dot is one method, placed by its rating and the month it was first released. The line follows the best rating so far.';
@@ -1040,6 +1052,8 @@
     const renderGap = (cols, pool) => {
       const box = $('#lb-gap');
       if (!tree) return;
+      box.closest('.lb-gapwrap').hidden = !!trackOf(state.track).caption;   // the tree holds the 300 tasks only
+      if (box.closest('.lb-gapwrap').hidden) return;
       const col = cols.find(c => c.k === state.sort) || cols.find(c => c.label === 'Overall') || cols[0];
       const pts = pool.map(o => ({ o, g: rating(o.r), c: col.get(o.v, o.r) })).filter(p => p.g && !p.o.r.id.includes('_h2k')).sort((a, b) => b.g.r - a.g.r);
       if (!pts.length) { box.innerHTML = ''; return; }

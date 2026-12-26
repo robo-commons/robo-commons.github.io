@@ -1,0 +1,2884 @@
+{
+ "tracks": [
+  {
+   "id": "yam",
+   "label": "Bimanual YAM",
+   "ntasks": 47,
+   "generated": "2026-12-26",
+   "caption": "Two YAM arms, 47 RoboCommons-YAM tasks, 5 episodes per task on each of two stations: MolmoAct2's and ABC's, which differ in arm spacing, cameras and start pose. The MolmoAct2 station's overhead camera looks straight down, so its drawer levels are hard to tell apart. For reference, blind arm waving scores 2.6% / 1.3% and holding still scores 0.0% / 0.0%.",
+   "families": [
+    "Horizon",
+    "Semantic grounding",
+    "Articulation & affordance",
+    "Clutter",
+    "Spatial relations",
+    "Bimanual",
+    "Overall"
+   ],
+   "frameworks": [
+    {
+     "id": "yam_molmoact2",
+     "label": "YAM – MolmoAct2 station"
+    },
+    {
+     "id": "yam_abc",
+     "label": "YAM – ABC station"
+    }
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "id": "abc_dit@yam",
+   "track": "yam",
+   "status": "complete",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.4,
+      "se": 0.4,
+      "succ": 1,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 20.0,
+      "se": 6.3,
+      "succ": 8,
+      "eps": 40
+     },
+     {
+      "rate": 7.5,
+      "se": 4.2,
+      "succ": 3,
+      "eps": 40
+     },
+     {
+      "rate": 14.3,
+      "se": 5.9,
+      "succ": 5,
+      "eps": 35
+     },
+     {
+      "rate": 10.0,
+      "se": 4.7,
+      "succ": 4,
+      "eps": 40
+     },
+     {
+      "rate": 15.0,
+      "se": 5.6,
+      "succ": 6,
+      "eps": 40
+     },
+     {
+      "rate": 25.0,
+      "se": 6.8,
+      "succ": 10,
+      "eps": 40
+     },
+     {
+      "rate": 15.3,
+      "se": 2.3,
+      "succ": 36,
+      "eps": 235
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 47
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 929,
+     "se": 137
+    },
+    "yam_abc": {
+     "r": 1334,
+     "se": 48
+    }
+   },
+   "name": "ABC-DiT",
+   "type": "VLA",
+   "org": "Amazon FAR",
+   "logo": "",
+   "url": "https://github.com/amazon-far/abc",
+   "released": "",
+   "note": "multi-task checkpoint; trained on ABC-130k data",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "5% (4 of 80) on the MolmoAct2 station, 15% (12 of 80) on the ABC station"
+    ],
+    [
+     "Raiden-Sim, 9 tasks",
+     "0 of 45 episodes"
+    ]
+   ]
+  },
+  {
+   "id": "abc_vla@yam",
+   "track": "yam",
+   "status": "complete",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 2.9,
+      "se": 2.8,
+      "succ": 1,
+      "eps": 35
+     },
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 15.0,
+      "se": 5.6,
+      "succ": 6,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 3.8,
+      "se": 1.3,
+      "succ": 9,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 12.5,
+      "se": 5.2,
+      "succ": 5,
+      "eps": 40
+     },
+     {
+      "rate": 12.5,
+      "se": 5.2,
+      "succ": 5,
+      "eps": 40
+     },
+     {
+      "rate": 17.1,
+      "se": 6.4,
+      "succ": 6,
+      "eps": 35
+     },
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 15.0,
+      "se": 5.6,
+      "succ": 6,
+      "eps": 40
+     },
+     {
+      "rate": 7.5,
+      "se": 4.2,
+      "succ": 3,
+      "eps": 40
+     },
+     {
+      "rate": 11.1,
+      "se": 2.0,
+      "succ": 26,
+      "eps": 235
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 47
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 1264,
+     "se": 66
+    },
+    "yam_abc": {
+     "r": 1259,
+     "se": 50
+    }
+   },
+   "name": "ABC-VLA",
+   "type": "VLA",
+   "org": "Amazon FAR",
+   "logo": "",
+   "url": "https://github.com/amazon-far/abc",
+   "released": "",
+   "note": "trained on ABC-130k data",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "4% (3 of 79) on the MolmoAct2 station, 21% (17 of 80) on the ABC station"
+    ],
+    [
+     "Raiden-Sim, 9 tasks",
+     "0 of 45 episodes"
+    ]
+   ]
+  },
+  {
+   "id": "dreamzero_yam@yam",
+   "track": "yam",
+   "status": "partial",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 36
+     },
+     {
+      "rate": 8.6,
+      "se": 4.7,
+      "succ": 3,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 6
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 1.6,
+      "se": 0.9,
+      "succ": 3,
+      "eps": 192
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 24
+     },
+     null,
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 17
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 24
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 5
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 21
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 91
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 37,
+    "yam_abc": 2
+   },
+   "rating": {},
+   "name": "DreamZero-YAM (robocurve)",
+   "type": "WAM",
+   "org": "robocurve",
+   "logo": "",
+   "url": "https://huggingface.co/robocurve/dreamzero-yam-molmoact2",
+   "released": "2026-08",
+   "note": "fine-tuned on MolmoAct2-BimanualYAM data",
+   "extra": []
+  },
+  {
+   "id": "flexpi_pretrain@yam",
+   "track": "yam",
+   "status": "partial",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 5.7,
+      "se": 3.9,
+      "succ": 2,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 1.3,
+      "se": 0.7,
+      "succ": 3,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 20
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 210
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 42
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 1078,
+     "se": 96
+    }
+   },
+   "name": "FlexPi Pretrain",
+   "type": "VLA",
+   "org": "Flex-π",
+   "logo": "",
+   "url": "https://huggingface.co/flex-pi/flexpi-pretrain-preview",
+   "released": "2026-10",
+   "note": "preview; its depth input is not supplied, RGB only",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "0% (0 of 80) on the MolmoAct2 station, 0% (0 of 80) on the ABC station"
+    ]
+   ]
+  },
+  {
+   "id": "flexpi_pretrain_rgb@yam",
+   "track": "yam",
+   "status": "partial",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 23
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 213
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 42
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 762,
+     "se": 205
+    }
+   },
+   "name": "FlexPi Pretrain (RGB)",
+   "type": "VLA",
+   "org": "Flex-π",
+   "logo": "",
+   "url": "https://huggingface.co/flex-pi/flexpi-pretrain-rgb-preview",
+   "released": "2026-10",
+   "note": "preview; pretraining data includes ABC-130k and MolmoAct2-BimanualYAM",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "0% (0 of 80) on the MolmoAct2 station, 0% (0 of 80) on the ABC station"
+    ]
+   ]
+  },
+  {
+   "id": "flexpi_raiden@yam",
+   "track": "yam",
+   "status": "complete",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 235
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 47
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 762,
+     "se": 205
+    },
+    "yam_abc": {
+     "r": 562,
+     "se": 191
+    }
+   },
+   "name": "FlexPi (Raiden)",
+   "type": "VLA",
+   "org": "Toyota Research Institute",
+   "logo": "",
+   "url": "https://huggingface.co/TRI-ML/flexpi-raiden-multitask",
+   "released": "2026-12",
+   "note": "trained on Raiden's 9 tasks only",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "1% (1 of 80) on the MolmoAct2 station, 0% (0 of 80) on the ABC station"
+    ]
+   ]
+  },
+  {
+   "id": "foundry_raiden@yam",
+   "track": "yam",
+   "status": "partial",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 30
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 225
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 45
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 762,
+     "se": 205
+    }
+   },
+   "name": "VLA Foundry (Raiden)",
+   "type": "VLA",
+   "org": "Toyota Research Institute",
+   "logo": "",
+   "url": "https://huggingface.co/TRI-ML/foundry-raiden-multitask",
+   "released": "2026-12",
+   "note": "trained on Raiden's 9 tasks only",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "0% (0 of 80) on the MolmoAct2 station, 0% (0 of 80) on the ABC station"
+    ],
+    [
+     "Raiden-Sim, 9 tasks",
+     "0 of 45 episodes"
+    ]
+   ]
+  },
+  {
+   "id": "g05@yam",
+   "track": "yam",
+   "status": "partial",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 28
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 223
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 5.0,
+      "se": 3.4,
+      "succ": 2,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 34
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 1.3,
+      "se": 0.8,
+      "succ": 3,
+      "eps": 229
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 44,
+    "yam_abc": 45
+   },
+   "rating": {},
+   "name": "G0.5 (RoboColosseum)",
+   "type": "VLA",
+   "org": "RoboColosseum",
+   "logo": "",
+   "url": "https://huggingface.co/RoboColosseum/yam-g0.5",
+   "released": "2026-11",
+   "note": "fine-tuned on MolmoAct2-BimanualYAM data",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "1% (1 of 80) on the MolmoAct2 station"
+    ],
+    [
+     "Raiden-Sim, 9 tasks",
+     "0 of 45 episodes"
+    ]
+   ]
+  },
+  {
+   "id": "gr00t_rc@yam",
+   "track": "yam",
+   "status": "complete",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 2.9,
+      "se": 2.8,
+      "succ": 1,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.4,
+      "se": 0.4,
+      "succ": 1,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 2.9,
+      "se": 2.8,
+      "succ": 1,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.4,
+      "se": 0.4,
+      "succ": 1,
+      "eps": 235
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 47
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 929,
+     "se": 137
+    },
+    "yam_abc": {
+     "r": 718,
+     "se": 131
+    }
+   },
+   "name": "GR00T N1.7 (RoboColosseum)",
+   "type": "VLA",
+   "org": "RoboColosseum",
+   "logo": "",
+   "url": "https://huggingface.co/RoboColosseum/yam-gr00t-n1.7",
+   "released": "2026-11",
+   "note": "fine-tuned on MolmoAct2-BimanualYAM data; partial fine-tune",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "0% (0 of 80) on the MolmoAct2 station, 0% (0 of 80) on the ABC station"
+    ],
+    [
+     "Raiden-Sim, 9 tasks",
+     "0 of 45 episodes"
+    ]
+   ]
+  },
+  {
+   "id": "gr00t_robocurve@yam",
+   "track": "yam",
+   "status": "complete",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 235
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 47
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 762,
+     "se": 205
+    },
+    "yam_abc": {
+     "r": 562,
+     "se": 191
+    }
+   },
+   "name": "GR00T N1.7 (robocurve)",
+   "type": "VLA",
+   "org": "robocurve",
+   "logo": "",
+   "url": "https://huggingface.co/robocurve/gr00t-n1.7-yam-molmoact2",
+   "released": "2026-07",
+   "note": "fine-tuned on MolmoAct2-BimanualYAM data",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "0% (0 of 80) on the MolmoAct2 station, 0% (0 of 80) on the ABC station"
+    ],
+    [
+     "Raiden-Sim, 9 tasks",
+     "0 of 45 episodes"
+    ]
+   ]
+  },
+  {
+   "id": "gr00t_servo@yam",
+   "track": "yam",
+   "status": "partial",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 20
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 210
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 42
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 762,
+     "se": 205
+    }
+   },
+   "name": "GR00T N1.7 (Servo v3)",
+   "type": "VLA",
+   "org": "Community",
+   "logo": "",
+   "url": "https://huggingface.co/npow/servo-groot-yam-v3",
+   "released": "2026-08",
+   "note": "fine-tuned on MolmoAct2-BimanualYAM data",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "0% (0 of 80) on the MolmoAct2 station, 0% (0 of 80) on the ABC station"
+    ]
+   ]
+  },
+  {
+   "id": "lingbot@yam",
+   "track": "yam",
+   "status": "complete",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 235
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 47
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 762,
+     "se": 205
+    },
+    "yam_abc": {
+     "r": 562,
+     "se": 191
+    }
+   },
+   "name": "LingBot-VLA 2.0 (RoboColosseum)",
+   "type": "VLA",
+   "org": "RoboColosseum",
+   "logo": "",
+   "url": "https://huggingface.co/RoboColosseum/yam-lingbot-vla-v2",
+   "released": "2026-11",
+   "note": "fine-tuned on MolmoAct2-BimanualYAM data; step 40k of 100k",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "0% (0 of 80) on the MolmoAct2 station, 0% (0 of 80) on the ABC station"
+    ],
+    [
+     "Raiden-Sim, 9 tasks",
+     "0 of 45 episodes"
+    ]
+   ]
+  },
+  {
+   "id": "molmoact2@yam",
+   "track": "yam",
+   "status": "complete",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 5.7,
+      "se": 3.9,
+      "succ": 2,
+      "eps": 35
+     },
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 12.5,
+      "se": 5.2,
+      "succ": 5,
+      "eps": 40
+     },
+     {
+      "rate": 5.0,
+      "se": 3.4,
+      "succ": 2,
+      "eps": 40
+     },
+     {
+      "rate": 5.1,
+      "se": 1.4,
+      "succ": 12,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 2.9,
+      "se": 2.8,
+      "succ": 1,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 10.0,
+      "se": 4.7,
+      "succ": 4,
+      "eps": 40
+     },
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 3.0,
+      "se": 1.1,
+      "succ": 7,
+      "eps": 235
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 47
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 1317,
+     "se": 61
+    },
+    "yam_abc": {
+     "r": 1002,
+     "se": 71
+    }
+   },
+   "name": "MolmoAct2-BimanualYAM",
+   "type": "VLA",
+   "org": "Allen Institute for AI",
+   "logo": "ai2",
+   "url": "https://huggingface.co/allenai/MolmoAct2-BimanualYAM",
+   "released": "2026-05",
+   "note": "",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "2% (2 of 80) on the MolmoAct2 station, 0% (0 of 80) on the ABC station"
+    ],
+    [
+     "Raiden-Sim, 9 tasks",
+     "0 of 45 episodes"
+    ]
+   ]
+  },
+  {
+   "id": "molmoact2_abc130k@yam",
+   "track": "yam",
+   "status": "complete",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 2.9,
+      "se": 2.8,
+      "succ": 1,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.4,
+      "se": 0.4,
+      "succ": 1,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 10.0,
+      "se": 4.7,
+      "succ": 4,
+      "eps": 40
+     },
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 17.1,
+      "se": 6.4,
+      "succ": 6,
+      "eps": 35
+     },
+     {
+      "rate": 12.5,
+      "se": 5.2,
+      "succ": 5,
+      "eps": 40
+     },
+     {
+      "rate": 10.0,
+      "se": 4.7,
+      "succ": 4,
+      "eps": 40
+     },
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 8.9,
+      "se": 1.9,
+      "succ": 21,
+      "eps": 235
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 47
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 929,
+     "se": 137
+    },
+    "yam_abc": {
+     "r": 1213,
+     "se": 52
+    }
+   },
+   "name": "MolmoAct2 (ABC-130k)",
+   "type": "VLA",
+   "org": "Community",
+   "logo": "",
+   "url": "https://huggingface.co/MikhailBird/MolmoAct2-ABC130K-70k",
+   "released": "2026-10",
+   "note": "trained on ABC-130k data; step 70k of 100k",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "0% (0 of 80) on the MolmoAct2 station, 2% (2 of 80) on the ABC station"
+    ],
+    [
+     "Raiden-Sim, 9 tasks",
+     "0 of 45 episodes"
+    ]
+   ]
+  },
+  {
+   "id": "ora@yam",
+   "track": "yam",
+   "status": "complete",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 40.0,
+      "se": 7.7,
+      "succ": 16,
+      "eps": 40
+     },
+     {
+      "rate": 32.5,
+      "se": 7.4,
+      "succ": 13,
+      "eps": 40
+     },
+     {
+      "rate": 42.9,
+      "se": 8.4,
+      "succ": 15,
+      "eps": 35
+     },
+     {
+      "rate": 72.5,
+      "se": 7.1,
+      "succ": 29,
+      "eps": 40
+     },
+     {
+      "rate": 47.5,
+      "se": 7.9,
+      "succ": 19,
+      "eps": 40
+     },
+     {
+      "rate": 40.0,
+      "se": 7.7,
+      "succ": 16,
+      "eps": 40
+     },
+     {
+      "rate": 46.0,
+      "se": 3.3,
+      "succ": 108,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 100.0,
+      "se": 0.0,
+      "succ": 40,
+      "eps": 40
+     },
+     {
+      "rate": 82.5,
+      "se": 6.0,
+      "succ": 33,
+      "eps": 40
+     },
+     {
+      "rate": 82.9,
+      "se": 6.4,
+      "succ": 29,
+      "eps": 35
+     },
+     {
+      "rate": 97.5,
+      "se": 2.5,
+      "succ": 39,
+      "eps": 40
+     },
+     {
+      "rate": 90.0,
+      "se": 4.7,
+      "succ": 36,
+      "eps": 40
+     },
+     {
+      "rate": 90.0,
+      "se": 4.7,
+      "succ": 36,
+      "eps": 40
+     },
+     {
+      "rate": 90.6,
+      "se": 1.9,
+      "succ": 213,
+      "eps": 235
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 47
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 1880,
+     "se": 45
+    },
+    "yam_abc": {
+     "r": 2197,
+     "se": 60
+    }
+   },
+   "name": "Ora",
+   "type": "VLA",
+   "org": "Amazon FAR",
+   "logo": "",
+   "url": "https://huggingface.co/Amazon-FAR/Ora-FP8",
+   "released": "2026-12",
+   "note": "FP8 weights; reasons before acting; post-trained with on-policy RL, training environments not disclosed",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "19% (15 of 79) on the MolmoAct2 station, 55% (44 of 80) on the ABC station"
+    ],
+    [
+     "Raiden-Sim, 9 tasks",
+     "0 of 45 episodes"
+    ]
+   ]
+  },
+  {
+   "id": "pi05_abc130k@yam",
+   "track": "yam",
+   "status": "complete",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 11.4,
+      "se": 5.4,
+      "succ": 4,
+      "eps": 35
+     },
+     {
+      "rate": 12.5,
+      "se": 5.2,
+      "succ": 5,
+      "eps": 40
+     },
+     {
+      "rate": 10.0,
+      "se": 4.7,
+      "succ": 4,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 5.5,
+      "se": 1.5,
+      "succ": 13,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 12.5,
+      "se": 5.2,
+      "succ": 5,
+      "eps": 40
+     },
+     {
+      "rate": 5.0,
+      "se": 3.4,
+      "succ": 2,
+      "eps": 40
+     },
+     {
+      "rate": 28.6,
+      "se": 7.6,
+      "succ": 10,
+      "eps": 35
+     },
+     {
+      "rate": 27.5,
+      "se": 7.1,
+      "succ": 11,
+      "eps": 40
+     },
+     {
+      "rate": 10.0,
+      "se": 4.7,
+      "succ": 4,
+      "eps": 40
+     },
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 14.0,
+      "se": 2.3,
+      "succ": 33,
+      "eps": 235
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 47
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 1333,
+     "se": 59
+    },
+    "yam_abc": {
+     "r": 1313,
+     "se": 48
+    }
+   },
+   "name": "π0.5 (ABC-130k)",
+   "type": "VLA",
+   "org": "OneWorld-AI",
+   "logo": "",
+   "url": "https://huggingface.co/OneWorld-AI/pi05_abc130k",
+   "released": "2026-09",
+   "note": "trained on ABC-130k data; no model card, execution length is our choice",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "1% (1 of 80) on the MolmoAct2 station, 8% (6 of 80) on the ABC station"
+    ],
+    [
+     "Raiden-Sim, 9 tasks",
+     "0 of 45 episodes"
+    ]
+   ]
+  },
+  {
+   "id": "pi05_abc130k_mb@yam",
+   "track": "yam",
+   "status": "partial",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 5.0,
+      "se": 3.4,
+      "succ": 2,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.9,
+      "se": 0.6,
+      "succ": 2,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 7.5,
+      "se": 4.2,
+      "succ": 3,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 10.0,
+      "se": 6.7,
+      "succ": 2,
+      "eps": 20
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 8.6,
+      "se": 4.7,
+      "succ": 3,
+      "eps": 35
+     },
+     {
+      "rate": 2.9,
+      "se": 2.8,
+      "succ": 1,
+      "eps": 35
+     },
+     {
+      "rate": 4.3,
+      "se": 1.4,
+      "succ": 9,
+      "eps": 210
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 42
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 1017,
+     "se": 111
+    }
+   },
+   "name": "π0.5 (ABC-130k, 20k steps)",
+   "type": "VLA",
+   "org": "Community",
+   "logo": "",
+   "url": "https://huggingface.co/MikhailBird/abc-checkpoints",
+   "released": "2026-09",
+   "note": "trained on ABC-130k data (inferred, no model card)",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "0% (0 of 80) on the MolmoAct2 station, 0% (0 of 80) on the ABC station"
+    ]
+   ]
+  },
+  {
+   "id": "pi05_jeqcho@yam",
+   "track": "yam",
+   "status": "partial",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 4.0,
+      "se": 3.9,
+      "succ": 1,
+      "eps": 25
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 2.9,
+      "se": 2.8,
+      "succ": 1,
+      "eps": 35
+     },
+     {
+      "rate": 1.4,
+      "se": 0.8,
+      "succ": 3,
+      "eps": 220
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 44
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 762,
+     "se": 205
+    }
+   },
+   "name": "π0.5 (jeqcho)",
+   "type": "VLA",
+   "org": "Community",
+   "logo": "",
+   "url": "https://huggingface.co/jeqcho/pi05-yam-bimanual",
+   "released": "2026-05",
+   "note": "fine-tuned on MolmoAct2-BimanualYAM data; joint state left out of the prompt, inferred from an open-loop test",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "0% (0 of 80) on the MolmoAct2 station, 1% (1 of 79) on the ABC station"
+    ]
+   ]
+  },
+  {
+   "id": "pi05_molmoact_200k@yam",
+   "track": "yam",
+   "status": "partial",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 8.6,
+      "se": 4.7,
+      "succ": 3,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 1.7,
+      "se": 0.8,
+      "succ": 4,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 7.5,
+      "se": 4.2,
+      "succ": 3,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 26
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 5.7,
+      "se": 3.9,
+      "succ": 2,
+      "eps": 35
+     },
+     {
+      "rate": 8.6,
+      "se": 4.7,
+      "succ": 3,
+      "eps": 35
+     },
+     {
+      "rate": 3.7,
+      "se": 1.3,
+      "succ": 8,
+      "eps": 216
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 43
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 1123,
+     "se": 87
+    }
+   },
+   "name": "π0.5 (200k steps)",
+   "type": "VLA",
+   "org": "Community",
+   "logo": "",
+   "url": "https://huggingface.co/helen9975/pi05-molmoact-yam",
+   "released": "2026-07",
+   "note": "fine-tuned on MolmoAct2-BimanualYAM data; the same run as π0.5 (RoboColosseum), 100k steps further",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "0% (0 of 80) on the MolmoAct2 station, 0% (0 of 80) on the ABC station"
+    ]
+   ]
+  },
+  {
+   "id": "pi05_raiden@yam",
+   "track": "yam",
+   "status": "complete",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 235
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 47
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 762,
+     "se": 205
+    },
+    "yam_abc": {
+     "r": 562,
+     "se": 191
+    }
+   },
+   "name": "π0.5 (Raiden)",
+   "type": "VLA",
+   "org": "Toyota Research Institute",
+   "logo": "",
+   "url": "https://huggingface.co/TRI-ML/pi05-raiden-multitask",
+   "released": "2026-12",
+   "note": "trained on Raiden's 9 tasks only",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "0% (0 of 80) on the MolmoAct2 station, 0% (0 of 80) on the ABC station"
+    ]
+   ]
+  },
+  {
+   "id": "pi05_rc@yam",
+   "track": "yam",
+   "status": "complete",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 1.3,
+      "se": 0.7,
+      "succ": 3,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 2.9,
+      "se": 2.8,
+      "succ": 1,
+      "eps": 35
+     },
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 5.0,
+      "se": 3.4,
+      "succ": 2,
+      "eps": 40
+     },
+     {
+      "rate": 7.5,
+      "se": 4.2,
+      "succ": 3,
+      "eps": 40
+     },
+     {
+      "rate": 3.4,
+      "se": 1.2,
+      "succ": 8,
+      "eps": 235
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 47
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 1078,
+     "se": 96
+    },
+    "yam_abc": {
+     "r": 1026,
+     "se": 68
+    }
+   },
+   "name": "π0.5 (RoboColosseum)",
+   "type": "VLA",
+   "org": "RoboColosseum",
+   "logo": "",
+   "url": "https://huggingface.co/RoboColosseum/yam-pi0.5",
+   "released": "2026-11",
+   "note": "fine-tuned on MolmoAct2-BimanualYAM data",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "0% (0 of 80) on the MolmoAct2 station, 0% (0 of 80) on the ABC station"
+    ],
+    [
+     "Raiden-Sim, 9 tasks",
+     "0 of 45 episodes"
+    ]
+   ]
+  },
+  {
+   "id": "pi05_robocurve@yam",
+   "track": "yam",
+   "status": "complete",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 7.5,
+      "se": 4.2,
+      "succ": 3,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 7.5,
+      "se": 4.2,
+      "succ": 3,
+      "eps": 40
+     },
+     {
+      "rate": 5.0,
+      "se": 3.4,
+      "succ": 2,
+      "eps": 40
+     },
+     {
+      "rate": 2.5,
+      "se": 2.5,
+      "succ": 1,
+      "eps": 40
+     },
+     {
+      "rate": 3.8,
+      "se": 1.3,
+      "succ": 9,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 10.0,
+      "se": 4.7,
+      "succ": 4,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 2.9,
+      "se": 2.8,
+      "succ": 1,
+      "eps": 35
+     },
+     {
+      "rate": 5.0,
+      "se": 3.4,
+      "succ": 2,
+      "eps": 40
+     },
+     {
+      "rate": 12.5,
+      "se": 5.2,
+      "succ": 5,
+      "eps": 40
+     },
+     {
+      "rate": 5.0,
+      "se": 3.4,
+      "succ": 2,
+      "eps": 40
+     },
+     {
+      "rate": 6.0,
+      "se": 1.5,
+      "succ": 14,
+      "eps": 235
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 47
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 1264,
+     "se": 66
+    },
+    "yam_abc": {
+     "r": 1130,
+     "se": 58
+    }
+   },
+   "name": "π0.5 (robocurve)",
+   "type": "VLA",
+   "org": "robocurve",
+   "logo": "",
+   "url": "https://huggingface.co/robocurve/pi0.5-yam",
+   "released": "2026-07",
+   "note": "fine-tuned on MolmoAct2-BimanualYAM data",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "0% (0 of 80) on the MolmoAct2 station, 2% (2 of 80) on the ABC station"
+    ],
+    [
+     "Raiden-Sim, 9 tasks",
+     "0 of 45 episodes"
+    ]
+   ]
+  },
+  {
+   "id": "vla_jepa@yam",
+   "track": "yam",
+   "status": "complete",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 235
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 35
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 40
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 235
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 47,
+    "yam_abc": 47
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 762,
+     "se": 205
+    },
+    "yam_abc": {
+     "r": 562,
+     "se": 191
+    }
+   },
+   "name": "VLA-JEPA",
+   "type": "VLA",
+   "org": "Community",
+   "logo": "",
+   "url": "https://huggingface.co/Jiafei1224/VLA-JEPA-MolmoAct2YAMData",
+   "released": "2026-07",
+   "note": "fine-tuned on MolmoAct2-BimanualYAM data",
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "0% (0 of 80) on the MolmoAct2 station, 0% (0 of 80) on the ABC station"
+    ],
+    [
+     "Raiden-Sim, 9 tasks",
+     "0 of 45 episodes"
+    ]
+   ]
+  }
+ ]
+}
