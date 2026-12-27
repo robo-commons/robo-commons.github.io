@@ -695,6 +695,49 @@
     });
   }
 
+  // YAM track: one index per policy (index/<policy>.json: station -> task -> file and episodes), shown in the
+  // policy's details on the leaderboard. `st` keeps the choice while the table is re-rendered.
+  const YAM_ROLLOUTS = 'https://huggingface.co/datasets/RoboCommons/yam-rollouts/resolve/main/';
+  const YAM_STATION = { abc: 'ABC station', molmoact2: 'MolmoAct2 station', raiden: 'Raiden-Sim' };
+  const yamCache = {}, yamPick = {};
+  function mountYamRollouts(p, box, st) {
+    (yamCache[p] = yamCache[p] || fetch(YAM_ROLLOUTS + 'index/' + p + '.json').then(r => (r.ok ? r.json() : null)).catch(() => null)).then(ix => {
+      const stations = ix ? Object.keys(YAM_STATION).filter(k => ix.stations[k]) : [];
+      if (!stations.length || !box.isConnected) return;
+      if (!stations.includes(st.s)) st.s = stations[0];
+      box.hidden = false;
+      // The table can be wider than the screen and scrolls sideways; keep the player inside the visible part.
+      const wrap = box.closest('.lbt').parentElement, fit = () => { if (box.isConnected) box.style.width = Math.min(860, wrap.clientWidth - (box.getBoundingClientRect().left - wrap.getBoundingClientRect().left + wrap.scrollLeft) - 18) + 'px'; else removeEventListener('resize', fit); };
+      fit(); addEventListener('resize', fit);
+      box.innerHTML = `<div class="field-l">Rollouts</div>
+        <div class="roll-picks"><label class="roll-pick"><span class="sr-only">Station</span><select data-k="s">${stations.map(k => `<option value="${k}">${YAM_STATION[k]}</option>`).join('')}</select></label>
+        <label class="roll-pick"><span class="sr-only">Task</span><select data-k="t"></select></label></div>
+        <div class="roll-eps" role="group" aria-label="Episode"></div>
+        <figure class="roll-yam"><video muted playsinline controls preload="metadata"></video></figure>
+        <div class="roll-cap"></div>`;
+      const video = $('video', box), eps = $('.roll-eps', box), cap = $('.roll-cap', box), [ss, ts] = $$('select', box);
+      const cell = () => ix.stations[st.s][st.t], seg = () => cell().episodes[st.e];
+      const tasks = () => {
+        const all = Object.entries(ix.stations[st.s]), groups = [...new Set(all.map(([, c]) => c.family))].sort((a, b) => /Sim$/.test(a) - /Sim$/.test(b));
+        ts.innerHTML = groups.map(g => `<optgroup label="${esc(g)}">${all.filter(([, c]) => c.family === g).sort((a, b) => b[1].succ / b[1].eps - a[1].succ / a[1].eps).map(([t, c]) => `<option value="${t}">${esc(c.prompt)} · ${c.succ}/${c.eps}</option>`).join('')}</optgroup>`).join('');
+        if (!ix.stations[st.s][st.t]) { st.t = ts.options[0].value; st.e = 0; }
+        ss.value = st.s; ts.value = st.t;
+      };
+      const show = play => {
+        const c = cell(), [t0, , ok, sp] = seg(), url = YAM_ROLLOUTS + c.file;
+        eps.innerHTML = c.episodes.map((e, i) => `<button type="button" data-e="${i}" class="${e[2] ? 'ok' : 'no'}" aria-pressed="${i === st.e}" title="Episode ${i + 1}: ${e[2] ? 'success' : 'failure'}">${i + 1}</button>`).join('');
+        const go = () => { video.currentTime = t0 + 0.01; if (play) video.play().catch(() => {}); };
+        if (video.dataset.url !== url) { video.dataset.url = url; video.src = url; video.onloadedmetadata = () => { video.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`; go(); }; } else go();
+        cap.innerHTML = `<span class="${ok ? 'pill-ok' : 'pill-no'}">${ok ? 'Success' : 'Failure'}</span> Episode ${st.e + 1} of ${c.episodes.length} · “${esc(c.prompt)}” · overhead and wrist cameras · ${Math.abs(sp - 1) < 0.08 ? 'real time' : sp.toFixed(1) + '× speed'}`;
+      };
+      video.addEventListener('timeupdate', () => { const [t0, t1] = seg(); if (video.currentTime >= t1 - 0.05 || video.currentTime < t0 - 0.5) video.currentTime = t0 + 0.01; });
+      ss.addEventListener('change', () => { st.s = ss.value; tasks(); st.e = 0; show(true); });
+      ts.addEventListener('change', () => { st.t = ts.value; st.e = 0; show(true); });
+      eps.addEventListener('click', e => { const b = e.target.closest('button[data-e]'); if (b) { st.e = +b.dataset.e; show(true); } });
+      tasks(); show(false);
+    });
+  }
+
   function openTask(data, byId, id) {
     const t = byId[id];
     const rates = Object.entries(t.rates).sort((a, b) => pct(b[1][0], b[1][1]) - pct(a[1][0], a[1][1]));
@@ -926,12 +969,13 @@
             ${(r.extra || []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
             ${r.url ? `<div><dt>Reference</dt><dd><a href="${r.url}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//, ''))}</a></dd></div>` : ''}
           </dl>
-          <div class="lb-break"><table><thead><tr><th>Framework</th>${order.map(i => `<th>${esc(FAM[i])}</th>`).join('')}<th>Tasks</th><th>Episodes</th><th>Rating</th></tr></thead><tbody>${lines}</tbody></table></div>
+          <div class="lb-break"><table><thead><tr><th>Framework</th>${order.map(i => `<th>${esc(FAM[i])}</th>`).join('')}<th>Tasks</th><th>Episodes</th><th>Rating</th></tr></thead><tbody>${lines}</tbody></table>${r.track === 'yam' ? `<div class="roll lb-roll" data-roll="${r.id}" hidden></div>` : ''}</div>
         </div></td></tr>`;
       };
       table.innerHTML = `<thead><tr><th class="c-cmp" title="Tick up to ${CMP_MAX} policies to compare">Cmp</th><th>Rank</th><th class="c-model">Model</th><th>Type</th><th class="c-aff">Affiliation</th><th class="c-rel" aria-sort="${byRel ? 'descending' : 'none'}"><button type="button" data-sort="released" aria-pressed="${byRel}" title="Sort by release date, newest first">Released</button></th>${cols.map(th).join('').replace('</th>', '</th>' + th({ k: 'rating', label: 'Rating' }).replace('</button></th>', '</button> <button type="button" class="lb-note" data-note="Elo-style score. Each task gets a difficulty and each method an ability, fit from per-task results. 1000 is the average method; 400 points more means ten times the odds of solving a given task. Details below the table." aria-label="How the rating is calculated">i</button></th>'))}</tr></thead><tbody>` +
         (show.map(row).join('') || `<tr><td class="lb-empty" colspan="${cols.length + 7}">No matching policy here.</td></tr>`) + '</tbody>';
 
+      $$('.lb-roll', table).forEach(b => mountYamRollouts(b.dataset.roll.split('@')[0], b, (yamPick[b.dataset.roll] = yamPick[b.dataset.roll] || { e: 0 })));
       const nR = show.filter(x => x.rank).length, nP = show.length - nR;
       sub.textContent = `${nR} ranked${nP ? ` · ${nP} in progress` : ''} · ${both ? tr.label : tr.frameworks.find(f => f.id === fw).label} · ranked by ${sortCol.label}${byRel ? ' · sorted by release date' : ''} · success rate (%) and rating, higher is better · updated ${tr.generated || lb.generated}`;
       $('#lb-cap').innerHTML = (tr.caption ? tr.caption + ' ' : state.track === 'droid'
