@@ -4,7 +4,7 @@
    "id": "yam",
    "label": "Bimanual YAM",
    "ntasks": 47,
-   "generated": "2026-12-26",
+   "generated": "2026-12-27",
    "caption": "Two YAM arms, 47 RoboCommons-YAM tasks, 5 episodes per task on each of two stations: MolmoAct2's and ABC's, which differ in arm spacing, cameras and start pose. The MolmoAct2 station's overhead camera looks straight down, so its drawer levels are hard to tell apart. For reference, blind arm waving scores 2.6% / 1.3% and holding still scores 0.0% / 0.0%.",
    "families": [
     "Horizon",
@@ -3329,7 +3329,12 @@
    "url": "https://huggingface.co/LatentVerseTech/versal4b",
    "released": "2026-12",
    "note": "no fine-tuning by us; training data includes ABC-130k and MolmoAct2-BimanualYAM",
-   "extra": []
+   "extra": [
+    [
+     "ABC Sim, 16 tasks",
+     "5% (4 of 80) on the MolmoAct2 station"
+    ]
+   ]
   },
   {
    "id": "versal9b@yam",
