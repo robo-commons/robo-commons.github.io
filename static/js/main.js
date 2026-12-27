@@ -6,7 +6,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pct = (s, n) => (n ? (100 * s / n) : 0);
   const fmt = v => (v >= 10 || v === 0 ? v.toFixed(0) : v.toFixed(1));
-  const LANE_COLOR = { blocks: 'var(--blocks)', kitchen: 'var(--kitchen)', libero: 'var(--libero)' };
+  const LANE_COLOR = { blocks: 'var(--blocks)', kitchen: 'var(--kitchen)', libero: 'var(--libero)', yam: 'var(--yam)' };
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ------------------------------------------------------------------ lazy, in-view video playback
@@ -145,13 +145,19 @@
     has('exp-table') || has('lb-table') ? getJSON('static/data/explorer.json') : null,
     has('lb-table') ? getJSON('static/data/leaderboard.json') : null,
     has('tmap-svg') ? getJSON('static/data/taskmap.json').catch(() => null) : null,
+    has('tmap-svg') ? getJSON('static/data/tasks_yam.json').catch(() => null) : null,
   ])
-    .then(([data, heroClips, explorer, board, taskMap]) => {
+    .then(([data, heroClips, explorer, board, taskMap, yamTasks]) => {
       if (heroClips) buildMosaic(heroClips);
       if (data) {
         // Tasks marked hidden (website_release/hidden_tasks.json) are held back from every view.
         data.total = Object.fromEntries(Object.keys(data.lanes).map(l => [l, data.tasks.filter(t => t.lane === l).length]));
         data.tasks = data.tasks.filter(t => !t.hidden);
+        // Tasks page only: the bimanual YAM tasks (website_release/build_tasks_yam.py) join the grid. They are not on the map.
+        if (yamTasks) {
+          for (const k of ['lanes', 'families', 'policies']) Object.assign(data[k], yamTasks[k]);
+          data.tasks.push(...yamTasks.tasks);
+        }
         const byId = Object.fromEntries(data.tasks.map(t => [t.id, t]));
         if (has('demo')) buildDemo(data, byId);
         if (has('fw-grid')) buildFrameworks(data, byId);
@@ -201,7 +207,7 @@
   // ------------------------------------------------------------------ shared bits
   const famName = (data, f) => data.families[f];
   // A bare id names the DROID-setup policy; LIBERO tasks look up "<id>@libero" first.
-  const polName = (data, p, lane) => (lane === 'libero' && data.policies[p + '@libero']) || data.policies[p] || p;
+  const polName = (data, p, lane) => data.policies[p + '@' + lane] || data.policies[p] || p;
 
   function clipFigure(data, t, kind, opts = {}) {
     const c = t.clips[kind];
@@ -326,7 +332,7 @@
       }
       const out = [];
       for (const r of [0, 1]) {
-        const lanes = ['kitchen', 'libero', 'blocks'].map(l => buckets[r + l] || []);
+        const lanes = ['kitchen', 'libero', 'blocks', 'yam'].map(l => buckets[r + l] || []);
         // spread families inside each lane so neighbors differ
         lanes.forEach((arr, i) => { lanes[i] = arr.sort((a, b) => (a.id.slice(1) % 7) - (b.id.slice(1) % 7) || a.id.localeCompare(b.id)); });
         while (lanes.some(a => a.length)) lanes.forEach(a => a.length && out.push(a.shift()));
@@ -625,7 +631,7 @@
       for (const [a, b, ln] of edges) ln.classList.toggle('out', !all && !(keep.has(a) && keep.has(b)));
     };
 
-    $('#tmap-cap').innerHTML = `Positions are a 2-D projection of text embeddings (${esc(map.model.split('/').pop())}) of each task's instruction and generator request, so distances on the map are approximate. The “most similar” lists use cosine similarity in the full embedding space.`;
+    $('#tmap-cap').innerHTML = `Positions are a 2-D projection of text embeddings (${esc(map.model.split('/').pop())}) of each task's instruction and generator request, so distances on the map are approximate. The “most similar” lists use cosine similarity in the full embedding space. The bimanual YAM tasks are in the grid below but not on this map.`;
     state.pin = ['K065', 'L054', ids[0]].find(id => P[id]);
     paint(); layout(); paintSide();
     new ResizeObserver(layout).observe(stage);
@@ -650,7 +656,12 @@
   const ROLLOUTS = 'https://huggingface.co/datasets/helen9975/robocommons-rollouts/resolve/main/';
   let rollPolicies = null;
   const rollCache = {};
-  const rollIndex = id => (rollCache[id] = rollCache[id] || Promise.all([
+  const yamNames = {};
+  // YAM tasks (Y...) keep their index in this site; the videos are in the YAM dataset, one entry per policy and station.
+  const rollIndex = id => (rollCache[id] = rollCache[id] || Promise.all(id[0] === 'Y' ? [
+    fetch('static/data/yam_rollouts/' + id + '.json').then(r => (r.ok ? r.json() : null)),
+    (yamNames.p = yamNames.p || fetch('static/data/yam_rollouts/policies.json').then(r => (r.ok ? r.json() : {})).catch(() => ({}))),
+  ] : [
     fetch(ROLLOUTS + 'index/' + id + '.json').then(r => (r.ok ? r.json() : null)),
     (rollPolicies = rollPolicies || fetch(ROLLOUTS + 'index/policies.json').then(r => (r.ok ? r.json() : {})).catch(() => ({}))),
   ]).then(([ix, names]) => (ix ? { ix, names } : null)).catch(() => null));
@@ -669,10 +680,10 @@
         `<div class="rate-row"><span title="${esc(name(p))}">${esc(name(p))}</span><span class="bar"><i style="width:${pct(c.succ, c.eps)}%"></i></span><span class="v">${c.succ}/${c.eps}</span></div>`));
       const st = { p: pols[0][0], e: 0 };
       box.hidden = false;
-      box.innerHTML = `<div class="field-l">All rollouts <span class="roll-n">${pols.length} ${pols.length === 1 ? 'policy' : 'policies'}</span></div>
+      box.innerHTML = `<div class="field-l">All rollouts <span class="roll-n">${t.lane === 'yam' ? pols.length / 2 + ' policies on two stations' : `${pols.length} ${pols.length === 1 ? 'policy' : 'policies'}`}</span></div>
         <label class="roll-pick"><span class="sr-only">Policy</span><select>${pols.map(([p, c]) => `<option value="${p}">${esc(name(p))} · ${c.succ}/${c.eps}</option>`).join('')}</select></label>
         <div class="roll-eps" role="group" aria-label="Episode"></div>
-        <figure class="shot shot-wide roll-shot"><video muted playsinline controls preload="metadata"></video></figure>
+        <figure class="${t.lane === 'yam' ? 'roll-yam' : 'shot shot-wide roll-shot'}"><video muted playsinline controls preload="metadata"></video></figure>
         <div class="roll-cap"></div>`;
       const video = $('video', box), eps = $('.roll-eps', box), cap = $('.roll-cap', box);
       const cell = () => ix.policies[st.p];
@@ -682,10 +693,10 @@
         if (seg()[0] === null) st.e = c.episodes.findIndex(e => e[0] !== null);
         eps.innerHTML = c.episodes.map((e, i) => `<button type="button" data-e="${i}" class="${e[2] ? 'ok' : 'no'}" aria-pressed="${i === st.e}" ${e[0] === null ? 'disabled' : ''} title="Episode ${i + 1}: ${e[2] ? 'success' : 'failure'}${e[0] === null ? ' (no video)' : ''}">${i + 1}</button>`).join('');
         const [t0, , ok] = seg();
-        const url = ROLLOUTS + c.file;
+        const url = (t.lane === 'yam' ? YAM_ROLLOUTS : ROLLOUTS) + c.file;
         const go = () => { video.currentTime = t0 + 0.01; video.play().catch(() => {}); };
         if (video.dataset.url !== url) { video.dataset.url = url; video.src = url; video.addEventListener('loadedmetadata', go, { once: true }); } else go();
-        cap.innerHTML = `<span class="${ok ? 'pill-ok' : 'pill-no'}">${ok ? 'Success' : 'Failure'}</span> Episode ${st.e + 1} of ${c.episodes.length} · ${esc(c.view)} camera · ${esc(c.speed || 'real time')}`;
+        cap.innerHTML = `<span class="${ok ? 'pill-ok' : 'pill-no'}">${ok ? 'Success' : 'Failure'}</span> Episode ${st.e + 1} of ${c.episodes.length} · ${esc(c.view)} camera${t.lane === 'yam' ? 's' : ''} · ${esc(seg()[3] > 1.08 ? seg()[3].toFixed(1) + '× speed' : c.speed || 'real time')}`;
       };
       // Stay inside the chosen episode: at its end, loop back to its start.
       video.addEventListener('timeupdate', () => { const [t0, t1] = seg(); if (t0 !== null && (video.currentTime >= t1 - 0.05 || video.currentTime < t0 - 0.5)) video.currentTime = t0 + 0.01; });
