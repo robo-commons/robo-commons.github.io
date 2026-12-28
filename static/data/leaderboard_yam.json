@@ -3,9 +3,9 @@
   {
    "id": "yam",
    "label": "Bimanual YAM",
-   "ntasks": 47,
-   "generated": "2026-12-27",
-   "caption": "Two YAM arms, 47 RoboCommons-YAM tasks, 5 episodes per task on each of two stations: MolmoAct2's and ABC's, which differ in arm spacing, cameras and start pose. The MolmoAct2 station's overhead camera looks straight down, so its drawer levels are hard to tell apart. For reference, blind arm waving scores 2.6% / 1.3% and holding still scores 0.0% / 0.0%.",
+   "ntasks": 100,
+   "generated": "2026-12-28",
+   "caption": "Two YAM arms, 100 RoboCommons-YAM tasks, 5 episodes per task on each of two stations: MolmoAct2's and ABC's, which differ in arm spacing, cameras and start pose. The MolmoAct2 station's overhead camera looks straight down, so its drawer levels are hard to tell apart. For reference, blind arm waving scores 3.0% / 0.6% and holding still scores 0.0% / 0.0%.",
    "families": [
     "Horizon",
     "Semantic grounding",
@@ -40,102 +40,102 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 35
-     },
-     {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 2.5,
-      "se": 2.5,
+      "rate": 1.2,
+      "se": 1.2,
       "succ": 1,
-      "eps": 40
+      "eps": 80
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 80
+     },
+     {
+      "rate": 2.4,
+      "se": 1.6,
+      "succ": 2,
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 0.4,
+      "rate": 0.8,
       "se": 0.4,
-      "succ": 1,
-      "eps": 235
+      "succ": 4,
+      "eps": 500
      }
     ],
     "yam_abc": [
      {
-      "rate": 20.0,
-      "se": 6.3,
+      "rate": 9.4,
+      "se": 3.2,
       "succ": 8,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 7.5,
-      "se": 4.2,
-      "succ": 3,
-      "eps": 40
-     },
-     {
-      "rate": 14.3,
-      "se": 5.9,
-      "succ": 5,
-      "eps": 35
+      "rate": 8.2,
+      "se": 3.0,
+      "succ": 7,
+      "eps": 85
      },
      {
       "rate": 10.0,
-      "se": 4.7,
-      "succ": 4,
-      "eps": 40
-     },
-     {
-      "rate": 15.0,
-      "se": 5.6,
-      "succ": 6,
-      "eps": 40
-     },
-     {
-      "rate": 20.0,
-      "se": 6.3,
+      "se": 3.4,
       "succ": 8,
-      "eps": 40
+      "eps": 80
      },
      {
-      "rate": 14.5,
-      "se": 2.3,
-      "succ": 34,
-      "eps": 235
+      "rate": 7.5,
+      "se": 2.9,
+      "succ": 6,
+      "eps": 80
+     },
+     {
+      "rate": 11.8,
+      "se": 3.5,
+      "succ": 10,
+      "eps": 85
+     },
+     {
+      "rate": 10.6,
+      "se": 3.3,
+      "succ": 9,
+      "eps": 85
+     },
+     {
+      "rate": 9.6,
+      "se": 1.3,
+      "succ": 48,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 886,
-     "se": 139
+     "r": 979,
+     "se": 82
     },
     "yam_abc": {
-     "r": 1376,
-     "se": 44
+     "r": 1324,
+     "se": 35
     }
    },
    "name": "ABC-DiT",
@@ -168,102 +168,102 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 85
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 80
      },
      {
       "rate": 2.5,
-      "se": 2.5,
-      "succ": 1,
-      "eps": 40
+      "se": 1.7,
+      "succ": 2,
+      "eps": 80
      },
      {
-      "rate": 2.9,
-      "se": 2.8,
-      "succ": 1,
-      "eps": 35
-     },
-     {
-      "rate": 2.5,
-      "se": 2.5,
-      "succ": 1,
-      "eps": 40
-     },
-     {
-      "rate": 15.0,
-      "se": 5.6,
-      "succ": 6,
-      "eps": 40
+      "rate": 10.6,
+      "se": 3.3,
+      "succ": 9,
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 3.8,
-      "se": 1.3,
-      "succ": 9,
-      "eps": 235
+      "rate": 2.6,
+      "se": 0.7,
+      "succ": 13,
+      "eps": 500
      }
     ],
     "yam_abc": [
      {
-      "rate": 12.5,
-      "se": 5.2,
+      "rate": 5.9,
+      "se": 2.6,
       "succ": 5,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 12.5,
-      "se": 5.2,
-      "succ": 5,
-      "eps": 40
-     },
-     {
-      "rate": 17.1,
-      "se": 6.4,
+      "rate": 7.1,
+      "se": 2.8,
       "succ": 6,
-      "eps": 35
+      "eps": 85
      },
      {
-      "rate": 2.5,
-      "se": 2.5,
-      "succ": 1,
-      "eps": 40
-     },
-     {
-      "rate": 15.0,
-      "se": 5.6,
-      "succ": 6,
-      "eps": 40
+      "rate": 11.2,
+      "se": 3.5,
+      "succ": 9,
+      "eps": 80
      },
      {
       "rate": 7.5,
-      "se": 4.2,
-      "succ": 3,
-      "eps": 40
+      "se": 2.9,
+      "succ": 6,
+      "eps": 80
      },
      {
-      "rate": 11.1,
-      "se": 2.0,
-      "succ": 26,
-      "eps": 235
+      "rate": 10.6,
+      "se": 3.3,
+      "succ": 9,
+      "eps": 85
+     },
+     {
+      "rate": 4.7,
+      "se": 2.3,
+      "succ": 4,
+      "eps": 85
+     },
+     {
+      "rate": 7.8,
+      "se": 1.2,
+      "succ": 39,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1224,
-     "se": 65
+     "r": 1178,
+     "se": 53
     },
     "yam_abc": {
-     "r": 1313,
-     "se": 46
+     "r": 1279,
+     "se": 37
     }
    },
    "name": "ABC-VLA",
@@ -296,43 +296,43 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 8.6,
-      "se": 4.7,
-      "succ": 3,
-      "eps": 35
-     },
-     {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
+      "rate": 6.2,
+      "se": 2.7,
+      "succ": 5,
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 1.3,
-      "se": 0.7,
-      "succ": 3,
-      "eps": 235
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 85
+     },
+     {
+      "rate": 1.0,
+      "se": 0.4,
+      "succ": 5,
+      "eps": 500
      }
     ],
     "yam_abc": [
@@ -340,58 +340,58 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 85
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 235
+      "rate": 0.2,
+      "se": 0.2,
+      "succ": 1,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1036,
-     "se": 96
+     "r": 1014,
+     "se": 76
     },
     "yam_abc": {
-     "r": 593,
-     "se": 205
+     "r": 686,
+     "se": 130
     }
    },
    "name": "DreamZero-YAM (robocurve)",
@@ -420,43 +420,43 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 5.7,
-      "se": 3.9,
-      "succ": 2,
-      "eps": 35
-     },
-     {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 2.5,
-      "se": 2.5,
-      "succ": 1,
-      "eps": 40
-     },
-     {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 1.3,
-      "se": 0.7,
+      "rate": 3.8,
+      "se": 2.1,
       "succ": 3,
-      "eps": 235
+      "eps": 80
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 80
+     },
+     {
+      "rate": 2.4,
+      "se": 1.6,
+      "succ": 2,
+      "eps": 85
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 85
+     },
+     {
+      "rate": 1.0,
+      "se": 0.4,
+      "succ": 5,
+      "eps": 500
      }
     ],
     "yam_abc": [
@@ -464,58 +464,58 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 235
+      "rate": 0.2,
+      "se": 0.2,
+      "succ": 1,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1036,
-     "se": 96
+     "r": 1014,
+     "se": 76
     },
     "yam_abc": {
-     "r": 593,
-     "se": 205
+     "r": 686,
+     "se": 130
     }
    },
    "name": "FlexPi Pretrain",
@@ -548,43 +548,43 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 235
+      "eps": 500
      }
     ],
     "yam_abc": [
@@ -592,58 +592,58 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 235
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 715,
-     "se": 209
+     "r": 652,
+     "se": 187
     },
     "yam_abc": {
-     "r": 593,
-     "se": 205
+     "r": 542,
+     "se": 187
     }
    },
    "name": "FlexPi Pretrain (RGB)",
@@ -676,43 +676,43 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 235
+      "rate": 0.2,
+      "se": 0.2,
+      "succ": 1,
+      "eps": 500
      }
     ],
     "yam_abc": [
@@ -720,58 +720,58 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 235
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 715,
-     "se": 209
+     "r": 797,
+     "se": 130
     },
     "yam_abc": {
-     "r": 593,
-     "se": 205
+     "r": 542,
+     "se": 187
     }
    },
    "name": "FlexPi (Raiden)",
@@ -804,43 +804,43 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 235
+      "eps": 500
      }
     ],
     "yam_abc": [
@@ -848,58 +848,58 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 235
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 715,
-     "se": 209
+     "r": 652,
+     "se": 187
     },
     "yam_abc": {
-     "r": 593,
-     "se": 205
+     "r": 542,
+     "se": 187
     }
    },
    "name": "VLA Foundry (Raiden)",
@@ -932,102 +932,102 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 235
+      "eps": 500
      }
     ],
     "yam_abc": [
      {
-      "rate": 5.0,
-      "se": 3.4,
+      "rate": 2.4,
+      "se": 1.6,
       "succ": 2,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
-      "rate": 2.5,
-      "se": 2.5,
-      "succ": 1,
-      "eps": 40
+      "rate": 2.4,
+      "se": 1.6,
+      "succ": 2,
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 1.3,
-      "se": 0.7,
-      "succ": 3,
-      "eps": 235
+      "rate": 0.8,
+      "se": 0.4,
+      "succ": 4,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 715,
-     "se": 209
+     "r": 652,
+     "se": 187
     },
     "yam_abc": {
-     "r": 907,
-     "se": 96
+     "r": 867,
+     "se": 82
     }
    },
    "name": "G0.5 (RoboColosseum)",
@@ -1060,43 +1060,43 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 2.9,
-      "se": 2.8,
+      "rate": 1.2,
+      "se": 1.2,
       "succ": 1,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.4,
-      "se": 0.4,
-      "succ": 1,
-      "eps": 235
+      "se": 0.3,
+      "succ": 2,
+      "eps": 500
      }
     ],
     "yam_abc": [
@@ -1104,58 +1104,58 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 2.9,
-      "se": 2.8,
+      "rate": 3.8,
+      "se": 2.1,
+      "succ": 3,
+      "eps": 80
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 80
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
       "succ": 1,
-      "eps": 35
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 0.4,
+      "rate": 0.8,
       "se": 0.4,
-      "succ": 1,
-      "eps": 235
+      "succ": 4,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 886,
-     "se": 139
+     "r": 878,
+     "se": 106
     },
     "yam_abc": {
-     "r": 758,
-     "se": 137
+     "r": 867,
+     "se": 82
     }
    },
    "name": "GR00T N1.7 (RoboColosseum)",
@@ -1188,43 +1188,43 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 235
+      "eps": 500
      }
     ],
     "yam_abc": [
@@ -1232,58 +1232,58 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 235
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 715,
-     "se": 209
+     "r": 652,
+     "se": 187
     },
     "yam_abc": {
-     "r": 593,
-     "se": 205
+     "r": 542,
+     "se": 187
     }
    },
    "name": "GR00T N1.7 (robocurve)",
@@ -1316,43 +1316,43 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 235
+      "rate": 0.4,
+      "se": 0.3,
+      "succ": 2,
+      "eps": 500
      }
     ],
     "yam_abc": [
@@ -1360,58 +1360,58 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 235
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 715,
-     "se": 209
+     "r": 878,
+     "se": 106
     },
     "yam_abc": {
-     "r": 593,
-     "se": 205
+     "r": 542,
+     "se": 187
     }
    },
    "name": "GR00T N1.7 (Servo v3)",
@@ -1444,43 +1444,43 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
+     },
+     {
+      "rate": 2.5,
+      "se": 1.7,
+      "succ": 2,
+      "eps": 80
+     },
+     {
+      "rate": 2.4,
+      "se": 1.6,
+      "succ": 2,
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 235
+      "rate": 0.8,
+      "se": 0.4,
+      "succ": 4,
+      "eps": 500
      }
     ],
     "yam_abc": [
@@ -1488,58 +1488,58 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 235
+      "rate": 0.2,
+      "se": 0.2,
+      "succ": 1,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 715,
-     "se": 209
+     "r": 979,
+     "se": 82
     },
     "yam_abc": {
-     "r": 593,
-     "se": 205
+     "r": 686,
+     "se": 130
     }
    },
    "name": "LingBot-VLA 2.0 (RoboColosseum)",
@@ -1572,43 +1572,43 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 235
+      "eps": 500
      }
     ],
     "yam_abc": [
@@ -1616,58 +1616,58 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 235
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 715,
-     "se": 209
+     "r": 652,
+     "se": 187
     },
     "yam_abc": {
-     "r": 593,
-     "se": 205
+     "r": 542,
+     "se": 187
     }
    },
    "name": "Long-WAM YAM",
@@ -1697,105 +1697,105 @@
    "scores": {
     "yam_molmoact2": [
      {
-      "rate": 2.5,
-      "se": 2.5,
+      "rate": 1.2,
+      "se": 1.2,
       "succ": 1,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 2.5,
-      "se": 2.5,
+      "rate": 1.2,
+      "se": 1.2,
       "succ": 1,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 5.7,
-      "se": 3.9,
+      "rate": 7.5,
+      "se": 2.9,
+      "succ": 6,
+      "eps": 80
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 80
+     },
+     {
+      "rate": 7.1,
+      "se": 2.8,
+      "succ": 6,
+      "eps": 85
+     },
+     {
+      "rate": 2.4,
+      "se": 1.6,
       "succ": 2,
-      "eps": 35
+      "eps": 85
      },
      {
-      "rate": 2.5,
-      "se": 2.5,
-      "succ": 1,
-      "eps": 40
-     },
-     {
-      "rate": 10.0,
-      "se": 4.7,
-      "succ": 4,
-      "eps": 40
-     },
-     {
-      "rate": 5.0,
-      "se": 3.4,
-      "succ": 2,
-      "eps": 40
-     },
-     {
-      "rate": 4.7,
-      "se": 1.4,
-      "succ": 11,
-      "eps": 235
+      "rate": 3.4,
+      "se": 0.8,
+      "succ": 17,
+      "eps": 500
      }
     ],
     "yam_abc": [
      {
-      "rate": 2.5,
-      "se": 2.5,
+      "rate": 1.2,
+      "se": 1.2,
       "succ": 1,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 2.9,
-      "se": 2.8,
+      "rate": 1.2,
+      "se": 1.2,
       "succ": 1,
-      "eps": 35
+      "eps": 80
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 10.0,
-      "se": 4.7,
-      "succ": 4,
-      "eps": 40
-     },
-     {
-      "rate": 2.5,
-      "se": 2.5,
+      "rate": 1.2,
+      "se": 1.2,
       "succ": 1,
-      "eps": 40
+      "eps": 80
      },
      {
-      "rate": 3.0,
-      "se": 1.1,
+      "rate": 8.2,
+      "se": 3.0,
       "succ": 7,
-      "eps": 235
+      "eps": 85
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 85
+     },
+     {
+      "rate": 2.2,
+      "se": 0.7,
+      "succ": 11,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1262,
-     "se": 61
+     "r": 1228,
+     "se": 48
     },
     "yam_abc": {
-     "r": 1050,
-     "se": 70
+     "r": 1036,
+     "se": 56
     }
    },
    "name": "MolmoAct2-BimanualYAM",
@@ -1828,102 +1828,102 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 2.9,
-      "se": 2.8,
-      "succ": 1,
-      "eps": 35
-     },
-     {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
+      "rate": 2.5,
+      "se": 1.7,
+      "succ": 2,
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
+     },
+     {
+      "rate": 0.0,
+      "se": 0.0,
+      "succ": 0,
+      "eps": 85
      },
      {
       "rate": 0.4,
-      "se": 0.4,
-      "succ": 1,
-      "eps": 235
+      "se": 0.3,
+      "succ": 2,
+      "eps": 500
      }
     ],
     "yam_abc": [
      {
-      "rate": 10.0,
-      "se": 4.7,
+      "rate": 4.7,
+      "se": 2.3,
       "succ": 4,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 2.5,
-      "se": 2.5,
-      "succ": 1,
-      "eps": 40
+      "rate": 4.7,
+      "se": 2.3,
+      "succ": 4,
+      "eps": 85
      },
      {
-      "rate": 17.1,
-      "se": 6.4,
-      "succ": 6,
-      "eps": 35
-     },
-     {
-      "rate": 12.5,
-      "se": 5.2,
-      "succ": 5,
-      "eps": 40
+      "rate": 13.8,
+      "se": 3.9,
+      "succ": 11,
+      "eps": 80
      },
      {
       "rate": 10.0,
-      "se": 4.7,
+      "se": 3.4,
+      "succ": 8,
+      "eps": 80
+     },
+     {
+      "rate": 4.7,
+      "se": 2.3,
       "succ": 4,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 2.5,
-      "se": 2.5,
+      "rate": 1.2,
+      "se": 1.2,
       "succ": 1,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 8.9,
-      "se": 1.9,
-      "succ": 21,
-      "eps": 235
+      "rate": 6.4,
+      "se": 1.1,
+      "succ": 32,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 886,
-     "se": 139
+     "r": 878,
+     "se": 106
     },
     "yam_abc": {
-     "r": 1265,
-     "se": 49
+     "r": 1238,
+     "se": 39
     }
    },
    "name": "MolmoAct2 (ABC-130k)",
@@ -1953,105 +1953,105 @@
    "scores": {
     "yam_molmoact2": [
      {
-      "rate": 40.0,
-      "se": 7.7,
-      "succ": 16,
-      "eps": 40
-     },
-     {
-      "rate": 32.5,
-      "se": 7.4,
-      "succ": 13,
-      "eps": 40
-     },
-     {
-      "rate": 42.9,
-      "se": 8.4,
-      "succ": 15,
-      "eps": 35
-     },
-     {
-      "rate": 72.5,
-      "se": 7.1,
-      "succ": 29,
-      "eps": 40
-     },
-     {
-      "rate": 47.5,
-      "se": 7.9,
-      "succ": 19,
-      "eps": 40
+      "rate": 25.9,
+      "se": 4.8,
+      "succ": 22,
+      "eps": 85
      },
      {
       "rate": 40.0,
-      "se": 7.7,
-      "succ": 16,
-      "eps": 40
+      "se": 5.3,
+      "succ": 34,
+      "eps": 85
      },
      {
-      "rate": 46.0,
-      "se": 3.3,
-      "succ": 108,
-      "eps": 235
+      "rate": 52.5,
+      "se": 5.6,
+      "succ": 42,
+      "eps": 80
+     },
+     {
+      "rate": 57.5,
+      "se": 5.5,
+      "succ": 46,
+      "eps": 80
+     },
+     {
+      "rate": 49.4,
+      "se": 5.4,
+      "succ": 42,
+      "eps": 85
+     },
+     {
+      "rate": 41.2,
+      "se": 5.3,
+      "succ": 35,
+      "eps": 85
+     },
+     {
+      "rate": 44.2,
+      "se": 2.2,
+      "succ": 221,
+      "eps": 500
      }
     ],
     "yam_abc": [
      {
-      "rate": 100.0,
-      "se": 0.0,
-      "succ": 40,
-      "eps": 40
+      "rate": 89.4,
+      "se": 3.3,
+      "succ": 76,
+      "eps": 85
      },
      {
-      "rate": 82.5,
-      "se": 6.0,
-      "succ": 33,
-      "eps": 40
-     },
-     {
-      "rate": 82.9,
-      "se": 6.4,
-      "succ": 29,
-      "eps": 35
-     },
-     {
-      "rate": 97.5,
-      "se": 2.5,
-      "succ": 39,
-      "eps": 40
-     },
-     {
-      "rate": 90.0,
+      "rate": 75.3,
       "se": 4.7,
-      "succ": 36,
-      "eps": 40
+      "succ": 64,
+      "eps": 85
      },
      {
-      "rate": 90.0,
-      "se": 4.7,
-      "succ": 36,
-      "eps": 40
+      "rate": 76.2,
+      "se": 4.8,
+      "succ": 61,
+      "eps": 80
      },
      {
-      "rate": 90.6,
-      "se": 1.9,
-      "succ": 213,
-      "eps": 235
+      "rate": 95.0,
+      "se": 2.4,
+      "succ": 76,
+      "eps": 80
+     },
+     {
+      "rate": 89.4,
+      "se": 3.3,
+      "succ": 76,
+      "eps": 85
+     },
+     {
+      "rate": 89.4,
+      "se": 3.3,
+      "succ": 76,
+      "eps": 85
+     },
+     {
+      "rate": 85.8,
+      "se": 1.6,
+      "succ": 429,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1860,
-     "se": 41
+     "r": 1901,
+     "se": 31
     },
     "yam_abc": {
-     "r": 2271,
-     "se": 53
+     "r": 2252,
+     "se": 37
     }
    },
    "name": "Ora",
@@ -2084,102 +2084,102 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 85
      },
      {
-      "rate": 11.4,
-      "se": 5.4,
-      "succ": 4,
-      "eps": 35
-     },
-     {
-      "rate": 12.5,
-      "se": 5.2,
-      "succ": 5,
-      "eps": 40
+      "rate": 13.8,
+      "se": 3.9,
+      "succ": 11,
+      "eps": 80
      },
      {
       "rate": 10.0,
-      "se": 4.7,
-      "succ": 4,
-      "eps": 40
+      "se": 3.4,
+      "succ": 8,
+      "eps": 80
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
+      "rate": 7.1,
+      "se": 2.8,
+      "succ": 6,
+      "eps": 85
      },
      {
-      "rate": 5.5,
-      "se": 1.5,
-      "succ": 13,
-      "eps": 235
+      "rate": 2.4,
+      "se": 1.6,
+      "succ": 2,
+      "eps": 85
+     },
+     {
+      "rate": 5.6,
+      "se": 1.0,
+      "succ": 28,
+      "eps": 500
      }
     ],
     "yam_abc": [
      {
-      "rate": 12.5,
-      "se": 5.2,
+      "rate": 5.9,
+      "se": 2.6,
       "succ": 5,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 5.0,
-      "se": 3.4,
+      "rate": 8.2,
+      "se": 3.0,
+      "succ": 7,
+      "eps": 85
+     },
+     {
+      "rate": 20.0,
+      "se": 4.5,
+      "succ": 16,
+      "eps": 80
+     },
+     {
+      "rate": 17.5,
+      "se": 4.2,
+      "succ": 14,
+      "eps": 80
+     },
+     {
+      "rate": 7.1,
+      "se": 2.8,
+      "succ": 6,
+      "eps": 85
+     },
+     {
+      "rate": 2.4,
+      "se": 1.6,
       "succ": 2,
-      "eps": 40
-     },
-     {
-      "rate": 28.6,
-      "se": 7.6,
-      "succ": 10,
-      "eps": 35
-     },
-     {
-      "rate": 27.5,
-      "se": 7.1,
-      "succ": 11,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 10.0,
-      "se": 4.7,
-      "succ": 4,
-      "eps": 40
-     },
-     {
-      "rate": 2.5,
-      "se": 2.5,
-      "succ": 1,
-      "eps": 40
-     },
-     {
-      "rate": 14.0,
-      "se": 2.3,
-      "succ": 33,
-      "eps": 235
+      "se": 1.3,
+      "succ": 50,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1294,
-     "se": 58
+     "r": 1326,
+     "se": 41
     },
     "yam_abc": {
-     "r": 1368,
-     "se": 44
+     "r": 1333,
+     "se": 35
     }
    },
    "name": "π0.5 (ABC-130k)",
@@ -2212,102 +2212,102 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 5.0,
-      "se": 3.4,
+      "rate": 2.5,
+      "se": 1.7,
       "succ": 2,
-      "eps": 40
+      "eps": 80
+     },
+     {
+      "rate": 2.4,
+      "se": 1.6,
+      "succ": 2,
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 0.9,
-      "se": 0.6,
-      "succ": 2,
-      "eps": 235
+      "rate": 0.8,
+      "se": 0.4,
+      "succ": 4,
+      "eps": 500
      }
     ],
     "yam_abc": [
      {
-      "rate": 7.5,
-      "se": 4.2,
+      "rate": 3.5,
+      "se": 2.0,
       "succ": 3,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 5.7,
-      "se": 3.9,
-      "succ": 2,
-      "eps": 35
-     },
-     {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 7.5,
-      "se": 4.2,
-      "succ": 3,
-      "eps": 40
-     },
-     {
-      "rate": 2.5,
-      "se": 2.5,
+      "rate": 1.2,
+      "se": 1.2,
       "succ": 1,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 3.8,
-      "se": 1.3,
-      "succ": 9,
-      "eps": 235
+      "rate": 7.5,
+      "se": 2.9,
+      "succ": 6,
+      "eps": 80
+     },
+     {
+      "rate": 5.0,
+      "se": 2.4,
+      "succ": 4,
+      "eps": 80
+     },
+     {
+      "rate": 3.5,
+      "se": 2.0,
+      "succ": 3,
+      "eps": 85
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 85
+     },
+     {
+      "rate": 3.6,
+      "se": 0.8,
+      "succ": 18,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 975,
-     "se": 111
+     "r": 979,
+     "se": 82
     },
     "yam_abc": {
-     "r": 1096,
-     "se": 64
+     "r": 1126,
+     "se": 47
     }
    },
    "name": "π0.5 (ABC-130k, 20k steps)",
@@ -2340,43 +2340,43 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 235
+      "eps": 500
      }
     ],
     "yam_abc": [
@@ -2384,58 +2384,58 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 2.9,
-      "se": 2.8,
+      "rate": 1.2,
+      "se": 1.2,
       "succ": 1,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
-      "rate": 2.5,
-      "se": 2.5,
+      "rate": 1.2,
+      "se": 1.2,
       "succ": 1,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 0.9,
-      "se": 0.6,
+      "rate": 0.4,
+      "se": 0.3,
       "succ": 2,
-      "eps": 235
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 715,
-     "se": 209
+     "r": 652,
+     "se": 187
     },
     "yam_abc": {
-     "r": 847,
-     "se": 110
+     "r": 767,
+     "se": 105
     }
    },
    "name": "π0.5 (jeqcho)",
@@ -2465,105 +2465,105 @@
    "scores": {
     "yam_molmoact2": [
      {
-      "rate": 2.5,
-      "se": 2.5,
+      "rate": 1.2,
+      "se": 1.2,
       "succ": 1,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 8.6,
-      "se": 4.7,
+      "rate": 3.8,
+      "se": 2.1,
       "succ": 3,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
+     },
+     {
+      "rate": 2.4,
+      "se": 1.6,
+      "succ": 2,
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 1.7,
-      "se": 0.8,
-      "succ": 4,
-      "eps": 235
+      "rate": 1.2,
+      "se": 0.5,
+      "succ": 6,
+      "eps": 500
      }
     ],
     "yam_abc": [
      {
-      "rate": 7.5,
-      "se": 4.2,
+      "rate": 3.5,
+      "se": 2.0,
       "succ": 3,
-      "eps": 40
+      "eps": 85
+     },
+     {
+      "rate": 2.4,
+      "se": 1.6,
+      "succ": 2,
+      "eps": 85
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 35
+      "rate": 4.7,
+      "se": 2.3,
+      "succ": 4,
+      "eps": 85
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
+      "rate": 5.9,
+      "se": 2.6,
+      "succ": 5,
+      "eps": 85
      },
      {
-      "rate": 7.5,
-      "se": 4.2,
-      "succ": 3,
-      "eps": 40
-     },
-     {
-      "rate": 7.5,
-      "se": 4.2,
-      "succ": 3,
-      "eps": 40
-     },
-     {
-      "rate": 3.8,
-      "se": 1.3,
-      "succ": 9,
-      "eps": 235
+      "rate": 3.0,
+      "se": 0.8,
+      "succ": 15,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1082,
-     "se": 87
+     "r": 1044,
+     "se": 71
     },
     "yam_abc": {
-     "r": 1096,
-     "se": 64
+     "r": 1092,
+     "se": 50
     }
    },
    "name": "π0.5 (200k steps)",
@@ -2596,43 +2596,43 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 235
+      "rate": 0.2,
+      "se": 0.2,
+      "succ": 1,
+      "eps": 500
      }
     ],
     "yam_abc": [
@@ -2640,58 +2640,58 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 235
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 715,
-     "se": 209
+     "r": 797,
+     "se": 130
     },
     "yam_abc": {
-     "r": 593,
-     "se": 205
+     "r": 542,
+     "se": 187
     }
    },
    "name": "π0.5 (Raiden)",
@@ -2721,105 +2721,105 @@
    "scores": {
     "yam_molmoact2": [
      {
-      "rate": 2.5,
-      "se": 2.5,
+      "rate": 1.2,
+      "se": 1.2,
       "succ": 1,
-      "eps": 40
+      "eps": 85
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 85
      },
      {
       "rate": 2.5,
-      "se": 2.5,
-      "succ": 1,
-      "eps": 40
+      "se": 1.7,
+      "succ": 2,
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 2.5,
-      "se": 2.5,
+      "rate": 1.2,
+      "se": 1.2,
       "succ": 1,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 1.3,
-      "se": 0.7,
-      "succ": 3,
-      "eps": 235
+      "rate": 1.0,
+      "se": 0.4,
+      "succ": 5,
+      "eps": 500
      }
     ],
     "yam_abc": [
      {
-      "rate": 2.5,
-      "se": 2.5,
-      "succ": 1,
-      "eps": 40
+      "rate": 2.4,
+      "se": 1.6,
+      "succ": 2,
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 2.9,
-      "se": 2.8,
-      "succ": 1,
-      "eps": 35
-     },
-     {
-      "rate": 2.5,
-      "se": 2.5,
-      "succ": 1,
-      "eps": 40
-     },
-     {
-      "rate": 5.0,
-      "se": 3.4,
-      "succ": 2,
-      "eps": 40
-     },
-     {
-      "rate": 7.5,
-      "se": 4.2,
-      "succ": 3,
-      "eps": 40
-     },
-     {
-      "rate": 3.4,
+      "rate": 1.2,
       "se": 1.2,
-      "succ": 8,
-      "eps": 235
+      "succ": 1,
+      "eps": 80
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 80
+     },
+     {
+      "rate": 4.7,
+      "se": 2.3,
+      "succ": 4,
+      "eps": 85
+     },
+     {
+      "rate": 7.1,
+      "se": 2.8,
+      "succ": 6,
+      "eps": 85
+     },
+     {
+      "rate": 2.8,
+      "se": 0.7,
+      "succ": 14,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1036,
-     "se": 96
+     "r": 1014,
+     "se": 76
     },
     "yam_abc": {
-     "r": 1074,
-     "se": 67
+     "r": 1079,
+     "se": 51
     }
    },
    "name": "π0.5 (RoboColosseum)",
@@ -2849,105 +2849,105 @@
    "scores": {
     "yam_molmoact2": [
      {
-      "rate": 7.5,
-      "se": 4.2,
+      "rate": 3.5,
+      "se": 2.0,
       "succ": 3,
-      "eps": 40
+      "eps": 85
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 35
-     },
-     {
-      "rate": 7.5,
-      "se": 4.2,
-      "succ": 3,
-      "eps": 40
+      "eps": 80
      },
      {
       "rate": 5.0,
-      "se": 3.4,
-      "succ": 2,
-      "eps": 40
+      "se": 2.4,
+      "succ": 4,
+      "eps": 80
      },
      {
-      "rate": 2.5,
-      "se": 2.5,
+      "rate": 4.7,
+      "se": 2.3,
+      "succ": 4,
+      "eps": 85
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
       "succ": 1,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 3.8,
-      "se": 1.3,
-      "succ": 9,
-      "eps": 235
+      "rate": 2.6,
+      "se": 0.7,
+      "succ": 13,
+      "eps": 500
      }
     ],
     "yam_abc": [
      {
-      "rate": 10.0,
-      "se": 4.7,
-      "succ": 4,
-      "eps": 40
-     },
-     {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 2.9,
-      "se": 2.8,
-      "succ": 1,
-      "eps": 35
-     },
-     {
-      "rate": 5.0,
-      "se": 3.4,
-      "succ": 2,
-      "eps": 40
-     },
-     {
-      "rate": 12.5,
-      "se": 5.2,
+      "rate": 5.9,
+      "se": 2.6,
       "succ": 5,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 5.0,
-      "se": 3.4,
-      "succ": 2,
-      "eps": 40
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 85
      },
      {
-      "rate": 6.0,
-      "se": 1.5,
-      "succ": 14,
-      "eps": 235
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 80
+     },
+     {
+      "rate": 3.8,
+      "se": 2.1,
+      "succ": 3,
+      "eps": 80
+     },
+     {
+      "rate": 9.4,
+      "se": 3.2,
+      "succ": 8,
+      "eps": 85
+     },
+     {
+      "rate": 4.7,
+      "se": 2.3,
+      "succ": 4,
+      "eps": 85
+     },
+     {
+      "rate": 4.4,
+      "se": 0.9,
+      "succ": 22,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1224,
-     "se": 65
+     "r": 1178,
+     "se": 53
     },
     "yam_abc": {
-     "r": 1181,
-     "se": 55
+     "r": 1164,
+     "se": 44
     }
    },
    "name": "π0.5 (robocurve)",
@@ -2980,102 +2980,102 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 235
+      "eps": 500
      }
     ],
     "yam_abc": [
      {
-      "rate": 5.0,
-      "se": 3.4,
+      "rate": 2.4,
+      "se": 1.6,
       "succ": 2,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 14.3,
-      "se": 5.9,
-      "succ": 5,
-      "eps": 35
-     },
-     {
-      "rate": 5.0,
-      "se": 3.4,
-      "succ": 2,
-      "eps": 40
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 85
      },
      {
       "rate": 10.0,
-      "se": 4.7,
+      "se": 3.4,
+      "succ": 8,
+      "eps": 80
+     },
+     {
+      "rate": 5.0,
+      "se": 2.4,
       "succ": 4,
-      "eps": 40
+      "eps": 80
+     },
+     {
+      "rate": 7.1,
+      "se": 2.8,
+      "succ": 6,
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 5.5,
-      "se": 1.5,
-      "succ": 13,
-      "eps": 235
+      "rate": 4.2,
+      "se": 0.9,
+      "succ": 21,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 715,
-     "se": 209
+     "r": 652,
+     "se": 187
     },
     "yam_abc": {
-     "r": 1167,
-     "se": 56
+     "r": 1155,
+     "se": 44
     }
    },
    "name": "Praxis-1 YAM",
@@ -3101,105 +3101,105 @@
    "scores": {
     "yam_molmoact2": [
      {
-      "rate": 2.5,
-      "se": 2.5,
+      "rate": 1.2,
+      "se": 1.2,
       "succ": 1,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 5.0,
-      "se": 3.4,
-      "succ": 2,
-      "eps": 40
+      "rate": 8.2,
+      "se": 3.0,
+      "succ": 7,
+      "eps": 85
      },
      {
-      "rate": 28.6,
-      "se": 7.6,
-      "succ": 10,
-      "eps": 35
+      "rate": 16.2,
+      "se": 4.1,
+      "succ": 13,
+      "eps": 80
      },
      {
-      "rate": 52.5,
-      "se": 7.9,
-      "succ": 21,
-      "eps": 40
+      "rate": 36.2,
+      "se": 5.4,
+      "succ": 29,
+      "eps": 80
      },
      {
-      "rate": 20.0,
-      "se": 6.3,
-      "succ": 8,
-      "eps": 40
+      "rate": 21.2,
+      "se": 4.4,
+      "succ": 18,
+      "eps": 85
      },
      {
-      "rate": 22.5,
-      "se": 6.6,
-      "succ": 9,
-      "eps": 40
+      "rate": 12.9,
+      "se": 3.6,
+      "succ": 11,
+      "eps": 85
      },
      {
-      "rate": 21.7,
-      "se": 2.7,
-      "succ": 51,
-      "eps": 235
+      "rate": 15.8,
+      "se": 1.6,
+      "succ": 79,
+      "eps": 500
      }
     ],
     "yam_abc": [
      {
-      "rate": 42.5,
-      "se": 7.8,
-      "succ": 17,
-      "eps": 40
+      "rate": 31.8,
+      "se": 5.0,
+      "succ": 27,
+      "eps": 85
      },
      {
-      "rate": 15.0,
-      "se": 5.6,
-      "succ": 6,
-      "eps": 40
-     },
-     {
-      "rate": 22.9,
-      "se": 7.1,
-      "succ": 8,
-      "eps": 35
-     },
-     {
-      "rate": 52.5,
-      "se": 7.9,
-      "succ": 21,
-      "eps": 40
-     },
-     {
-      "rate": 45.0,
-      "se": 7.9,
+      "rate": 21.2,
+      "se": 4.4,
       "succ": 18,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 32.5,
-      "se": 7.4,
-      "succ": 13,
-      "eps": 40
+      "rate": 33.8,
+      "se": 5.3,
+      "succ": 27,
+      "eps": 80
      },
      {
-      "rate": 35.3,
-      "se": 3.1,
-      "succ": 83,
-      "eps": 235
+      "rate": 57.5,
+      "se": 5.5,
+      "succ": 46,
+      "eps": 80
+     },
+     {
+      "rate": 40.0,
+      "se": 5.3,
+      "succ": 34,
+      "eps": 85
+     },
+     {
+      "rate": 34.1,
+      "se": 5.1,
+      "succ": 29,
+      "eps": 85
+     },
+     {
+      "rate": 36.2,
+      "se": 2.1,
+      "succ": 181,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1606,
-     "se": 43
+     "r": 1562,
+     "se": 33
     },
     "yam_abc": {
-     "r": 1636,
-     "se": 39
+     "r": 1692,
+     "se": 29
     }
    },
    "name": "Versal-16B",
@@ -3225,105 +3225,105 @@
    "scores": {
     "yam_molmoact2": [
      {
-      "rate": 5.0,
-      "se": 3.4,
+      "rate": 2.4,
+      "se": 1.6,
       "succ": 2,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 5.0,
-      "se": 3.4,
-      "succ": 2,
-      "eps": 40
+      "rate": 5.9,
+      "se": 2.6,
+      "succ": 5,
+      "eps": 85
      },
      {
-      "rate": 20.0,
-      "se": 6.8,
+      "rate": 23.8,
+      "se": 4.8,
+      "succ": 19,
+      "eps": 80
+     },
+     {
+      "rate": 28.8,
+      "se": 5.1,
+      "succ": 23,
+      "eps": 80
+     },
+     {
+      "rate": 27.1,
+      "se": 4.8,
+      "succ": 23,
+      "eps": 85
+     },
+     {
+      "rate": 8.2,
+      "se": 3.0,
       "succ": 7,
-      "eps": 35
+      "eps": 85
      },
      {
-      "rate": 35.0,
-      "se": 7.5,
-      "succ": 14,
-      "eps": 40
-     },
-     {
-      "rate": 30.0,
-      "se": 7.2,
-      "succ": 12,
-      "eps": 40
-     },
-     {
-      "rate": 10.0,
-      "se": 4.7,
-      "succ": 4,
-      "eps": 40
-     },
-     {
-      "rate": 17.4,
-      "se": 2.5,
-      "succ": 41,
-      "eps": 235
+      "rate": 15.8,
+      "se": 1.6,
+      "succ": 79,
+      "eps": 500
      }
     ],
     "yam_abc": [
      {
-      "rate": 20.0,
-      "se": 6.3,
-      "succ": 8,
-      "eps": 40
+      "rate": 17.6,
+      "se": 4.1,
+      "succ": 15,
+      "eps": 85
      },
      {
-      "rate": 5.0,
-      "se": 3.4,
-      "succ": 2,
-      "eps": 40
-     },
-     {
-      "rate": 11.4,
-      "se": 5.4,
-      "succ": 4,
-      "eps": 35
-     },
-     {
-      "rate": 50.0,
-      "se": 7.9,
-      "succ": 20,
-      "eps": 40
+      "rate": 16.5,
+      "se": 4.0,
+      "succ": 14,
+      "eps": 85
      },
      {
       "rate": 27.5,
-      "se": 7.1,
-      "succ": 11,
-      "eps": 40
+      "se": 5.0,
+      "succ": 22,
+      "eps": 80
      },
      {
-      "rate": 25.0,
-      "se": 6.8,
-      "succ": 10,
-      "eps": 40
+      "rate": 43.8,
+      "se": 5.5,
+      "succ": 35,
+      "eps": 80
      },
      {
-      "rate": 23.4,
-      "se": 2.8,
-      "succ": 55,
-      "eps": 235
+      "rate": 21.2,
+      "se": 4.4,
+      "succ": 18,
+      "eps": 85
+     },
+     {
+      "rate": 21.2,
+      "se": 4.4,
+      "succ": 18,
+      "eps": 85
+     },
+     {
+      "rate": 24.4,
+      "se": 1.9,
+      "succ": 122,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1548,
-     "se": 44
+     "r": 1562,
+     "se": 33
     },
     "yam_abc": {
-     "r": 1503,
-     "se": 40
+     "r": 1560,
+     "se": 30
     }
    },
    "name": "Versal-4B",
@@ -3349,105 +3349,105 @@
    "scores": {
     "yam_molmoact2": [
      {
-      "rate": 5.0,
-      "se": 3.4,
-      "succ": 2,
-      "eps": 40
+      "rate": 3.5,
+      "se": 2.0,
+      "succ": 3,
+      "eps": 85
      },
      {
-      "rate": 10.0,
-      "se": 4.7,
-      "succ": 4,
-      "eps": 40
+      "rate": 14.1,
+      "se": 3.8,
+      "succ": 12,
+      "eps": 85
      },
      {
-      "rate": 25.7,
-      "se": 7.4,
-      "succ": 9,
-      "eps": 35
-     },
-     {
-      "rate": 32.5,
-      "se": 7.4,
-      "succ": 13,
-      "eps": 40
+      "rate": 20.0,
+      "se": 4.5,
+      "succ": 16,
+      "eps": 80
      },
      {
       "rate": 30.0,
-      "se": 7.2,
-      "succ": 12,
-      "eps": 40
+      "se": 5.1,
+      "succ": 24,
+      "eps": 80
      },
      {
-      "rate": 12.5,
-      "se": 5.2,
-      "succ": 5,
-      "eps": 40
+      "rate": 28.2,
+      "se": 4.9,
+      "succ": 24,
+      "eps": 85
      },
      {
-      "rate": 19.1,
-      "se": 2.6,
-      "succ": 45,
-      "eps": 235
+      "rate": 11.8,
+      "se": 3.5,
+      "succ": 10,
+      "eps": 85
+     },
+     {
+      "rate": 17.8,
+      "se": 1.7,
+      "succ": 89,
+      "eps": 500
      }
     ],
     "yam_abc": [
      {
-      "rate": 25.0,
-      "se": 6.8,
-      "succ": 10,
-      "eps": 40
+      "rate": 16.5,
+      "se": 4.0,
+      "succ": 14,
+      "eps": 85
      },
      {
-      "rate": 17.5,
-      "se": 6.0,
-      "succ": 7,
-      "eps": 40
+      "rate": 21.2,
+      "se": 4.4,
+      "succ": 18,
+      "eps": 85
      },
      {
-      "rate": 31.4,
-      "se": 7.8,
-      "succ": 11,
-      "eps": 35
+      "rate": 42.5,
+      "se": 5.5,
+      "succ": 34,
+      "eps": 80
      },
      {
-      "rate": 40.0,
-      "se": 7.7,
-      "succ": 16,
-      "eps": 40
+      "rate": 45.0,
+      "se": 5.6,
+      "succ": 36,
+      "eps": 80
      },
      {
-      "rate": 40.0,
-      "se": 7.7,
-      "succ": 16,
-      "eps": 40
+      "rate": 31.8,
+      "se": 5.0,
+      "succ": 27,
+      "eps": 85
      },
      {
-      "rate": 22.5,
-      "se": 6.6,
-      "succ": 9,
-      "eps": 40
+      "rate": 28.2,
+      "se": 4.9,
+      "succ": 24,
+      "eps": 85
      },
      {
-      "rate": 29.4,
-      "se": 3.0,
-      "succ": 69,
-      "eps": 235
+      "rate": 30.6,
+      "se": 2.1,
+      "succ": 153,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1573,
-     "se": 43
+     "r": 1594,
+     "se": 33
     },
     "yam_abc": {
-     "r": 1573,
-     "se": 39
+     "r": 1632,
+     "se": 29
     }
    },
    "name": "Versal-9B",
@@ -3476,43 +3476,43 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 235
+      "eps": 500
      }
     ],
     "yam_abc": [
@@ -3520,58 +3520,58 @@
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 35
+      "eps": 80
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 80
+     },
+     {
+      "rate": 1.2,
+      "se": 1.2,
+      "succ": 1,
+      "eps": 85
      },
      {
       "rate": 0.0,
       "se": 0.0,
       "succ": 0,
-      "eps": 40
+      "eps": 85
      },
      {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 40
-     },
-     {
-      "rate": 0.0,
-      "se": 0.0,
-      "succ": 0,
-      "eps": 235
+      "rate": 0.2,
+      "se": 0.2,
+      "succ": 1,
+      "eps": 500
      }
     ]
    },
    "tasks": {
-    "yam_molmoact2": 47,
-    "yam_abc": 47
+    "yam_molmoact2": 100,
+    "yam_abc": 100
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 715,
-     "se": 209
+     "r": 652,
+     "se": 187
     },
     "yam_abc": {
-     "r": 593,
-     "se": 205
+     "r": 686,
+     "se": 130
     }
    },
    "name": "VLA-JEPA",
