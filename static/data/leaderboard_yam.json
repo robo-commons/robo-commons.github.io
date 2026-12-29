@@ -5,7 +5,7 @@
    "label": "Bimanual YAM",
    "ntasks": 100,
    "generated": "2026-12-29",
-   "caption": "Two YAM arms, 100 RoboCommons-YAM tasks, 5 episodes per task on each of two stations: MolmoAct2's and ABC's, which differ in arm spacing, cameras and start pose. The MolmoAct2 station's overhead camera looks straight down, so its drawer levels are hard to tell apart. For reference, blind arm waving scores 3.0% / 0.6% and holding still scores 0.0% / 0.0%.",
+   "caption": "Two YAM arms, 100 RoboCommons-YAM tasks, 5 episodes per task on each of two stations: MolmoAct2's and ABC's, which differ in arm spacing, cameras and start pose. The MolmoAct2 station's overhead camera looks straight down, so its drawer levels are hard to tell apart. Agents write robot code instead of running a trained policy; they get three times the step limit, plus depth images and camera calibration, so compare them with the policies with care. For reference, blind arm waving scores 3.0% / 0.6% and holding still scores 0.0% / 0.0%.",
    "families": [
     "Horizon",
     "Semantic grounding",
