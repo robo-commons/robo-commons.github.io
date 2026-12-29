@@ -4,7 +4,7 @@
    "id": "yam",
    "label": "Bimanual YAM",
    "ntasks": 100,
-   "generated": "2026-12-28",
+   "generated": "2026-12-29",
    "caption": "Two YAM arms, 100 RoboCommons-YAM tasks, 5 episodes per task on each of two stations: MolmoAct2's and ABC's, which differ in arm spacing, cameras and start pose. The MolmoAct2 station's overhead camera looks straight down, so its drawer levels are hard to tell apart. For reference, blind arm waving scores 3.0% / 0.6% and holding still scores 0.0% / 0.0%.",
    "families": [
     "Horizon",
@@ -130,12 +130,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 979,
+     "r": 930,
      "se": 82
     },
     "yam_abc": {
-     "r": 1324,
-     "se": 35
+     "r": 1281,
+     "se": 34
     }
    },
    "name": "ABC-DiT",
@@ -258,12 +258,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1178,
-     "se": 53
+     "r": 1128,
+     "se": 52
     },
     "yam_abc": {
-     "r": 1279,
-     "se": 37
+     "r": 1238,
+     "se": 36
     }
    },
    "name": "ABC-VLA",
@@ -283,6 +283,244 @@
      "0 of 45 episodes"
     ]
    ]
+  },
+  {
+   "id": "aspire_qwen27b@yam",
+   "track": "yam",
+   "status": "complete",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 9.4,
+      "se": 3.2,
+      "succ": 8,
+      "eps": 85
+     },
+     {
+      "rate": 12.9,
+      "se": 3.6,
+      "succ": 11,
+      "eps": 85
+     },
+     {
+      "rate": 3.8,
+      "se": 2.1,
+      "succ": 3,
+      "eps": 80
+     },
+     {
+      "rate": 17.5,
+      "se": 4.2,
+      "succ": 14,
+      "eps": 80
+     },
+     {
+      "rate": 22.4,
+      "se": 4.5,
+      "succ": 19,
+      "eps": 85
+     },
+     {
+      "rate": 22.4,
+      "se": 4.5,
+      "succ": 19,
+      "eps": 85
+     },
+     {
+      "rate": 14.8,
+      "se": 1.6,
+      "succ": 74,
+      "eps": 500
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 16.5,
+      "se": 4.0,
+      "succ": 14,
+      "eps": 85
+     },
+     {
+      "rate": 10.6,
+      "se": 3.3,
+      "succ": 9,
+      "eps": 85
+     },
+     {
+      "rate": 8.8,
+      "se": 3.2,
+      "succ": 7,
+      "eps": 80
+     },
+     {
+      "rate": 16.2,
+      "se": 4.1,
+      "succ": 13,
+      "eps": 80
+     },
+     {
+      "rate": 25.9,
+      "se": 4.8,
+      "succ": 22,
+      "eps": 85
+     },
+     {
+      "rate": 14.1,
+      "se": 3.8,
+      "succ": 12,
+      "eps": 85
+     },
+     {
+      "rate": 15.4,
+      "se": 1.6,
+      "succ": 77,
+      "eps": 500
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 100,
+    "yam_abc": 100
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 1482,
+     "se": 32
+    },
+    "yam_abc": {
+     "r": 1388,
+     "se": 31
+    }
+   },
+   "name": "ASPIRE + Qwen3.8-27B",
+   "type": "Agent",
+   "org": "NVIDIA",
+   "logo": "nvidia",
+   "url": "https://arxiv.org/abs/2607.00272",
+   "released": "2026-07",
+   "note": "agent: writes robot code with the open model Qwen3.8-27B. Three times the step limit of the policies, plus depth and camera calibration, which the policies do not get; uses ASPIRE's own YAM interface with our motion solver; one program per episode, no retry",
+   "extra": []
+  },
+  {
+   "id": "capx_qwen27b@yam",
+   "track": "yam",
+   "status": "complete",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 68.2,
+      "se": 5.0,
+      "succ": 58,
+      "eps": 85
+     },
+     {
+      "rate": 68.2,
+      "se": 5.0,
+      "succ": 58,
+      "eps": 85
+     },
+     {
+      "rate": 26.2,
+      "se": 4.9,
+      "succ": 21,
+      "eps": 80
+     },
+     {
+      "rate": 67.5,
+      "se": 5.2,
+      "succ": 54,
+      "eps": 80
+     },
+     {
+      "rate": 80.0,
+      "se": 4.3,
+      "succ": 68,
+      "eps": 85
+     },
+     {
+      "rate": 74.1,
+      "se": 4.8,
+      "succ": 63,
+      "eps": 85
+     },
+     {
+      "rate": 64.4,
+      "se": 2.1,
+      "succ": 322,
+      "eps": 500
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 67.1,
+      "se": 5.1,
+      "succ": 57,
+      "eps": 85
+     },
+     {
+      "rate": 60.0,
+      "se": 5.3,
+      "succ": 51,
+      "eps": 85
+     },
+     {
+      "rate": 27.5,
+      "se": 5.0,
+      "succ": 22,
+      "eps": 80
+     },
+     {
+      "rate": 75.0,
+      "se": 4.8,
+      "succ": 60,
+      "eps": 80
+     },
+     {
+      "rate": 77.6,
+      "se": 4.5,
+      "succ": 66,
+      "eps": 85
+     },
+     {
+      "rate": 71.8,
+      "se": 4.9,
+      "succ": 61,
+      "eps": 85
+     },
+     {
+      "rate": 63.4,
+      "se": 2.2,
+      "succ": 317,
+      "eps": 500
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 100,
+    "yam_abc": 100
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 2008,
+     "se": 30
+    },
+    "yam_abc": {
+     "r": 1876,
+     "se": 28
+    }
+   },
+   "name": "CaP-X + Qwen3.8-27B",
+   "type": "Agent",
+   "org": "NVIDIA, UC Berkeley et al.",
+   "logo": "nvidia",
+   "url": "https://arxiv.org/abs/2603.22435",
+   "released": "2026-03",
+   "note": "agent: writes robot code with the open model Qwen3.8-27B. Three times the step limit of the policies, plus depth and camera calibration, which the policies do not get; two-arm motion functions written by us, since CaP-X has none for YAM; sees new images and can correct itself for up to 10 rounds",
+   "extra": []
   },
   {
    "id": "dreamzero_yam@yam",
@@ -386,12 +624,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1014,
-     "se": 76
+     "r": 965,
+     "se": 75
     },
     "yam_abc": {
-     "r": 686,
-     "se": 130
+     "r": 646,
+     "se": 131
     }
    },
    "name": "DreamZero-YAM (robocurve)",
@@ -510,12 +748,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1014,
-     "se": 76
+     "r": 965,
+     "se": 75
     },
     "yam_abc": {
-     "r": 686,
-     "se": 130
+     "r": 646,
+     "se": 131
     }
    },
    "name": "FlexPi Pretrain",
@@ -638,12 +876,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 652,
-     "se": 187
+     "r": 600,
+     "se": 189
     },
     "yam_abc": {
-     "r": 542,
-     "se": 187
+     "r": 500,
+     "se": 189
     }
    },
    "name": "FlexPi Pretrain (RGB)",
@@ -766,12 +1004,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 797,
-     "se": 130
+     "r": 747,
+     "se": 131
     },
     "yam_abc": {
-     "r": 542,
-     "se": 187
+     "r": 500,
+     "se": 189
     }
    },
    "name": "FlexPi (Raiden)",
@@ -894,12 +1132,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 652,
-     "se": 187
+     "r": 600,
+     "se": 189
     },
     "yam_abc": {
-     "r": 542,
-     "se": 187
+     "r": 500,
+     "se": 189
     }
    },
    "name": "VLA Foundry (Raiden)",
@@ -1022,11 +1260,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 652,
-     "se": 187
+     "r": 600,
+     "se": 189
     },
     "yam_abc": {
-     "r": 867,
+     "r": 828,
      "se": 82
     }
    },
@@ -1150,11 +1388,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 878,
+     "r": 829,
      "se": 106
     },
     "yam_abc": {
-     "r": 867,
+     "r": 828,
      "se": 82
     }
    },
@@ -1278,12 +1516,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 652,
-     "se": 187
+     "r": 600,
+     "se": 189
     },
     "yam_abc": {
-     "r": 542,
-     "se": 187
+     "r": 500,
+     "se": 189
     }
    },
    "name": "GR00T N1.7 (robocurve)",
@@ -1406,12 +1644,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 878,
+     "r": 829,
      "se": 106
     },
     "yam_abc": {
-     "r": 542,
-     "se": 187
+     "r": 500,
+     "se": 189
     }
    },
    "name": "GR00T N1.7 (Servo v3)",
@@ -1534,12 +1772,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 979,
+     "r": 930,
      "se": 82
     },
     "yam_abc": {
-     "r": 686,
-     "se": 130
+     "r": 646,
+     "se": 131
     }
    },
    "name": "LingBot-VLA 2.0 (RoboColosseum)",
@@ -1662,12 +1900,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 652,
-     "se": 187
+     "r": 600,
+     "se": 189
     },
     "yam_abc": {
-     "r": 542,
-     "se": 187
+     "r": 500,
+     "se": 189
     }
    },
    "name": "Long-WAM YAM",
@@ -1790,12 +2028,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1228,
-     "se": 48
+     "r": 1177,
+     "se": 47
     },
     "yam_abc": {
-     "r": 1036,
-     "se": 56
+     "r": 997,
+     "se": 55
     }
    },
    "name": "MolmoAct2-BimanualYAM",
@@ -1918,12 +2156,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 878,
+     "r": 829,
      "se": 106
     },
     "yam_abc": {
-     "r": 1238,
-     "se": 39
+     "r": 1197,
+     "se": 38
     }
    },
    "name": "MolmoAct2 (ABC-130k)",
@@ -2046,12 +2284,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1901,
-     "se": 31
+     "r": 1816,
+     "se": 29
     },
     "yam_abc": {
-     "r": 2252,
-     "se": 37
+     "r": 2140,
+     "se": 33
     }
    },
    "name": "Ora",
@@ -2174,12 +2412,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1326,
-     "se": 41
+     "r": 1272,
+     "se": 40
     },
     "yam_abc": {
-     "r": 1333,
-     "se": 35
+     "r": 1290,
+     "se": 34
     }
    },
    "name": "π0.5 (ABC-130k)",
@@ -2302,12 +2540,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 979,
+     "r": 930,
      "se": 82
     },
     "yam_abc": {
-     "r": 1126,
-     "se": 47
+     "r": 1086,
+     "se": 46
     }
    },
    "name": "π0.5 (ABC-130k, 20k steps)",
@@ -2430,12 +2668,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 652,
-     "se": 187
+     "r": 600,
+     "se": 189
     },
     "yam_abc": {
-     "r": 767,
-     "se": 105
+     "r": 728,
+     "se": 106
     }
    },
    "name": "π0.5 (jeqcho)",
@@ -2558,12 +2796,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1044,
-     "se": 71
+     "r": 994,
+     "se": 70
     },
     "yam_abc": {
-     "r": 1092,
-     "se": 50
+     "r": 1053,
+     "se": 49
     }
    },
    "name": "π0.5 (200k steps)",
@@ -2686,12 +2924,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 797,
-     "se": 130
+     "r": 747,
+     "se": 131
     },
     "yam_abc": {
-     "r": 542,
-     "se": 187
+     "r": 500,
+     "se": 189
     }
    },
    "name": "π0.5 (Raiden)",
@@ -2814,12 +3052,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1014,
-     "se": 76
+     "r": 965,
+     "se": 75
     },
     "yam_abc": {
-     "r": 1079,
-     "se": 51
+     "r": 1040,
+     "se": 50
     }
    },
    "name": "π0.5 (RoboColosseum)",
@@ -2942,12 +3180,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1178,
-     "se": 53
+     "r": 1128,
+     "se": 52
     },
     "yam_abc": {
-     "r": 1164,
-     "se": 44
+     "r": 1124,
+     "se": 43
     }
    },
    "name": "π0.5 (robocurve)",
@@ -3070,12 +3308,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 652,
-     "se": 187
+     "r": 600,
+     "se": 189
     },
     "yam_abc": {
-     "r": 1155,
-     "se": 44
+     "r": 1115,
+     "se": 43
     }
    },
    "name": "Praxis-1 YAM",
@@ -3194,12 +3432,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1562,
-     "se": 33
+     "r": 1498,
+     "se": 32
     },
     "yam_abc": {
-     "r": 1692,
-     "se": 29
+     "r": 1629,
+     "se": 28
     }
    },
    "name": "Versal-16B",
@@ -3318,12 +3556,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1562,
-     "se": 33
+     "r": 1498,
+     "se": 32
     },
     "yam_abc": {
-     "r": 1560,
-     "se": 30
+     "r": 1507,
+     "se": 28
     }
    },
    "name": "Versal-4B",
@@ -3442,12 +3680,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1594,
-     "se": 33
+     "r": 1528,
+     "se": 31
     },
     "yam_abc": {
-     "r": 1632,
-     "se": 29
+     "r": 1574,
+     "se": 28
     }
    },
    "name": "Versal-9B",
@@ -3566,12 +3804,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 652,
-     "se": 187
+     "r": 600,
+     "se": 189
     },
     "yam_abc": {
-     "r": 686,
-     "se": 130
+     "r": 646,
+     "se": 131
     }
    },
    "name": "VLA-JEPA",
