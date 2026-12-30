@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/style.css?v=33">
+  <link rel="stylesheet" href="static/css/style.css?v=34">
 </head>
 <body>
 
@@ -67,7 +67,13 @@
         <div class="lb-gap-head"><b id="lb-time-title">Progress over time</b><div class="seg" id="lb-time-axis" role="tablist" aria-label="Bottom axis"></div><span id="lb-time-sub"></span></div>
         <div class="tg-legend" id="lb-time-key"></div>
         <div class="lb-time" id="lb-time"></div>
-        <p class="lb-time-note" id="lb-time-note" hidden>Costs are rough estimates and could be off by two to three times. Open models: the time a method spends computing in an episode, at $2.50 per GPU-hour (on LIBERO this includes the simulator). Claude models: the tokens used, at Anthropic’s list prices. Training and idle time are not counted.</p>
+        <p class="lb-time-note" id="lb-time-note" hidden>Costs are rough estimates and could be off by two to three times. Open models: the time a method spends computing in an episode, at $2.50 per GPU-hour (on LIBERO this includes the simulator). Claude and GPT models: the tokens used, at list prices. Training and idle time are not counted.</p>
+      </div>
+      <div class="lb-timewrap lb-endwrap" hidden>
+        <div class="lb-gap-head"><b>How far do they get?</b><span>How every episode ended, from never touching an object or drawer to solving the task. A step is one condition of the task’s success test.</span></div>
+        <div class="tg-legend" id="lb-ends-key"></div>
+        <div id="lb-ends"></div>
+        <p class="lb-time-note">Steps and arm travel are the median ratio to Ora on the task layouts both solved: 2.0× means twice as many control steps, or twice the distance moved by the hands. A dash means fewer than 30 such layouts. Computed by replaying each episode’s recorded actions in the simulator.</p>
       </div>
       <div class="lb-leaders" id="lb-leaders" aria-label="Leader in each column"></div>
       <div class="lb-compare" id="lb-compare" aria-label="Comparison of the ticked policies" hidden></div>
@@ -110,6 +116,6 @@
   </div>
 </footer>
 
-<script src="static/js/main.js?v=33" defer></script>
+<script src="static/js/main.js?v=34" defer></script>
 </body>
 </html>

@@ -929,6 +929,7 @@
       lastGap = [cols.filter(c => !c.k.startsWith('fw:')), pool];
       renderGap(...lastGap);
       renderTime();
+      renderEnds(ranked.filter(x => (state.type === 'all' || x.r.type === state.type) && (!q || (x.r.name + ' ' + x.r.org).toLowerCase().includes(q))));
       const max = Math.max(...ranked.flatMap(x => x.v.map(c => (c ? c.rate : 0))), 1);
 
       const th = c => `<th class="num" aria-sort="${c.k === state.sort ? 'descending' : 'none'}"><button type="button" data-sort="${c.k}" aria-pressed="${c.k === state.sort}" title="Rank by ${esc(c.label)}">${c.dot ? `<span class="lane-dot" style="--c:${c.dot}"></span> ` : ''}${esc(c.label)}</button></th>`;
@@ -977,7 +978,7 @@
             <div><dt>Affiliation</dt><dd>${esc(r.org || '—')}</dd></div>
             <div><dt>Status</dt><dd>${r.status === 'complete' ? 'Evaluated on every task' : 'Evaluation in progress'}${r.paper ? ' · in the paper (Table II)' : r.in_paper ? ' · in the paper (rerun on the repaired tasks)' : ''}</dd></div>
             ${r.note ? `<div><dt>Evaluation note</dt><dd>${esc(r.note)}</dd></div>` : ''}
-            ${(r.extra || []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
+            ${[...(r.extra || []), ...handling(r)].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
             ${r.url ? `<div><dt>Reference</dt><dd><a href="${r.url}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//, ''))}</a></dd></div>` : ''}
           </dl>
           <div class="lb-break"><table><thead><tr><th>Framework</th>${order.map(i => `<th>${esc(FAM[i])}</th>`).join('')}<th>Tasks</th><th>Episodes</th><th>Rating</th></tr></thead><tbody>${lines}</tbody></table>${r.track === 'yam' ? `<div class="roll lb-roll" data-roll="${r.id}" hidden></div>` : ''}</div>
@@ -999,6 +1000,34 @@
         + ' Rows marked “in progress” are still being evaluated and are not ranked. The <span class="lb-note">i</span> marker gives evaluation notes for a policy.';
       history.replaceState(null, '', '#' + (state.policy && fw ? `${fw}/${exId(lb.rows.find(r => r.id === state.policy))}/${state.family}` : fw && tr.frameworks.length > 1 ? fw : state.track));
       renderDetail(fw);
+    };
+
+    // YAM track: how every episode ended, and the effort next to Ora's on layouts both solved (static/data/metrics_yam.json,
+    // written by website_release/build_metrics_yam.py from replays of the saved actions). Follows the station and type filters.
+    const ENDS = [['Never touched anything', '#4a5b68', 1], ['Touched something, finished no step', '#5b8fc4', 0], ['Finished some steps', '#b3cfe8', 0], ['Finished a step, then undid it', '#e76624', 0], ['Solved', '#00a888', 0]];
+    let ends = null, endsAll = false, endsList = [];
+    const renderEnds = list => {
+      const box = $('#lb-ends'), wrap = box && box.closest('.lb-endwrap');
+      if (!box) return;
+      endsList = list;
+      const k = cellFw() || 'all', rows = ends && state.track === 'yam' ? list.filter(x => ends[x.r.id]).map(x => ({ r: x.r, m: ends[x.r.id][k] })).sort((a, b) => b.m.end[4] / b.m.n - a.m.end[4] / a.m.n) : [];
+      wrap.hidden = !rows.length;
+      if (wrap.hidden) return;
+      const shown = endsAll ? rows : rows.slice(0, 10), x = v => v === undefined ? '<span class="v-none">—</span>' : v.toFixed(1) + '×';
+      $('#lb-ends-key').innerHTML = ENDS.map(e => `<span><i style="background:${e[1]}"></i>${e[0]}</span>`).join('');
+      box.innerHTML = `<table class="ends"><thead><tr><th>Method</th><th>How its episodes ended</th><th class="num">Steps<br>vs Ora</th><th class="num">Arm travel<br>vs Ora</th></tr></thead><tbody>${shown.map(({ r, m }) => `<tr><th scope="row">${esc(r.name)}</th>
+        <td><div class="ends-bar">${m.end.map((n, i) => { const p = 100 * n / m.n; return n ? `<i style="flex:${n};background:${ENDS[i][1]};color:${ENDS[i][2] ? '#fff' : '#0a141c'}" title="${esc(ENDS[i][0])}: ${n} of ${m.n} episodes (${p.toFixed(1)}%)">${p >= 5 ? `<b>${Math.round(p)}<small>%</small></b>` : ''}</i>` : ''; }).join('')}</div>
+        <span class="sr-only">${m.end.map((n, i) => `${ENDS[i][0]} ${(100 * n / m.n).toFixed(1)}%`).join(', ')}</span></td>
+        <td class="num" title="${m.both} episodes solved by both">${x(m.steps)}</td><td class="num" title="${m.both} episodes solved by both">${x(m.path)}</td></tr>`).join('')}</tbody></table>${rows.length > 10 ? `<button type="button" class="ends-more">${endsAll ? 'Show the top 10' : `Show all ${rows.length}`}</button>` : ''}`;
+    };
+    if ($('#lb-ends')) {
+      getJSON('static/data/metrics_yam.json').then(d => { ends = d; render(); }).catch(() => {});
+      $('#lb-ends').addEventListener('click', e => { if (e.target.closest('.ends-more')) { endsAll = !endsAll; renderEnds(endsList); $('.ends-more').focus(); } });
+    }
+    // Extra facts of an opened YAM row: lost grips and arms touching.
+    const handling = r => {
+      const m = ends && ends[r.id] && ends[r.id][cellFw() || 'all'];
+      return m ? [['Lost grips', m.grasps >= 20 ? `${Math.round(100 * m.slips / m.grasps)} per 100 grasps (${m.grasps.toLocaleString('en-US')} grasps)` : `too few grasps to say (${m.grasps})`], ['Arms touching each other', `${m.arm.toFixed(1)} times per minute of robot time`]] : [];
     };
 
     // Rating against first public release or against cost per episode (log scale), with a step line through the
