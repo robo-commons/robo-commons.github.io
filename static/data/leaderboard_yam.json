@@ -4,8 +4,8 @@
    "id": "yam",
    "label": "Bimanual YAM",
    "ntasks": 100,
-   "generated": "2026-12-31",
-   "caption": "Two YAM arms, 100 RoboCommons-YAM tasks, 5 episodes per task on each of two stations: MolmoAct2's and ABC's, which differ in arm spacing, cameras and start pose. Rows whose note says one layout per task ran 1 episode instead of 5, so their scores are less certain. The MolmoAct2 station's overhead camera looks straight down, so its drawer levels are hard to tell apart. Agents write robot code or call robot tools instead of running a trained policy; they get three times the step limit, plus depth images and camera calibration, so compare them with the policies with care. For reference, blind arm waving scores 3.0% / 0.6% and holding still scores 0.0% / 0.0%.",
+   "generated": "2027-01-01",
+   "caption": "Two YAM arms, 100 RoboCommons-YAM tasks, 5 episodes per task on each of two stations: MolmoAct2's and ABC's, which differ in arm spacing, cameras and start pose. Rows whose note says one layout per task ran 1 episode instead of 5, so their scores are less certain. The MolmoAct2 station's overhead camera looks straight down, so its drawer levels are hard to tell apart. Agents use a general language model instead of a trained robot policy, and get more help: CaP-X, ASPIRE and AMP1 have three times the step limit, depth images and camera calibration; Claude Opus 5.6 has camera calibration only. Compare them with the policies with care. For reference, blind arm waving scores 3.0% / 0.6% and holding still scores 0.0% / 0.0%.",
    "families": [
     "Horizon",
     "Semantic grounding",
@@ -130,12 +130,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 902,
+     "r": 860,
      "se": 82
     },
     "yam_abc": {
-     "r": 1260,
-     "se": 34
+     "r": 1226,
+     "se": 33
     }
    },
    "name": "ABC-DiT",
@@ -258,11 +258,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1100,
+     "r": 1058,
      "se": 52
     },
     "yam_abc": {
-     "r": 1216,
+     "r": 1182,
      "se": 35
     }
    },
@@ -386,12 +386,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1822,
-     "se": 45
+     "r": 1779,
+     "se": 44
     },
     "yam_abc": {
-     "r": 1632,
-     "se": 44
+     "r": 1597,
+     "se": 43
     }
    },
    "name": "AMP1 + Qwen3.8-27B",
@@ -505,11 +505,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1455,
+     "r": 1412,
      "se": 31
     },
     "yam_abc": {
-     "r": 1366,
+     "r": 1332,
      "se": 30
     }
    },
@@ -624,12 +624,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1979,
-     "se": 30
+     "r": 1936,
+     "se": 29
     },
     "yam_abc": {
-     "r": 1852,
-     "se": 28
+     "r": 1815,
+     "se": 27
     }
    },
    "name": "CaP-X + Qwen3.8-27B",
@@ -743,11 +743,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 938,
+     "r": 895,
      "se": 75
     },
     "yam_abc": {
-     "r": 626,
+     "r": 591,
      "se": 131
     }
    },
@@ -867,11 +867,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 938,
+     "r": 895,
      "se": 75
     },
     "yam_abc": {
-     "r": 626,
+     "r": 591,
      "se": 131
     }
    },
@@ -995,11 +995,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 573,
-     "se": 190
+     "r": 531,
+     "se": 189
     },
     "yam_abc": {
-     "r": 479,
+     "r": 445,
      "se": 189
     }
    },
@@ -1123,11 +1123,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 720,
+     "r": 678,
      "se": 131
     },
     "yam_abc": {
-     "r": 479,
+     "r": 445,
      "se": 189
     }
    },
@@ -1251,11 +1251,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 573,
-     "se": 190
+     "r": 531,
+     "se": 189
     },
     "yam_abc": {
-     "r": 479,
+     "r": 445,
      "se": 189
     }
    },
@@ -1379,11 +1379,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 573,
-     "se": 190
+     "r": 531,
+     "se": 189
     },
     "yam_abc": {
-     "r": 808,
+     "r": 773,
      "se": 82
     }
    },
@@ -1507,11 +1507,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 802,
+     "r": 760,
      "se": 106
     },
     "yam_abc": {
-     "r": 808,
+     "r": 773,
      "se": 82
     }
    },
@@ -1635,11 +1635,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 573,
-     "se": 190
+     "r": 531,
+     "se": 189
     },
     "yam_abc": {
-     "r": 479,
+     "r": 445,
      "se": 189
     }
    },
@@ -1763,11 +1763,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 802,
+     "r": 760,
      "se": 106
     },
     "yam_abc": {
-     "r": 479,
+     "r": 445,
      "se": 189
     }
    },
@@ -1891,11 +1891,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 902,
+     "r": 860,
      "se": 82
     },
     "yam_abc": {
-     "r": 626,
+     "r": 591,
      "se": 131
     }
    },
@@ -2019,11 +2019,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 573,
-     "se": 190
+     "r": 531,
+     "se": 189
     },
     "yam_abc": {
-     "r": 479,
+     "r": 445,
      "se": 189
     }
    },
@@ -2147,11 +2147,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1149,
+     "r": 1107,
      "se": 47
     },
     "yam_abc": {
-     "r": 976,
+     "r": 942,
      "se": 55
     }
    },
@@ -2275,12 +2275,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 802,
+     "r": 760,
      "se": 106
     },
     "yam_abc": {
-     "r": 1176,
-     "se": 38
+     "r": 1142,
+     "se": 37
     }
    },
    "name": "MolmoAct2 (ABC-130k)",
@@ -2300,6 +2300,125 @@
      "0 of 45 episodes"
     ]
    ]
+  },
+  {
+   "id": "opus56@yam",
+   "track": "yam",
+   "status": "complete",
+   "paper": false,
+   "in_paper": false,
+   "scores": {
+    "yam_molmoact2": [
+     {
+      "rate": 82.4,
+      "se": 9.2,
+      "succ": 14,
+      "eps": 17
+     },
+     {
+      "rate": 94.1,
+      "se": 5.7,
+      "succ": 16,
+      "eps": 17
+     },
+     {
+      "rate": 87.5,
+      "se": 8.3,
+      "succ": 14,
+      "eps": 16
+     },
+     {
+      "rate": 87.5,
+      "se": 8.3,
+      "succ": 14,
+      "eps": 16
+     },
+     {
+      "rate": 94.1,
+      "se": 5.7,
+      "succ": 16,
+      "eps": 17
+     },
+     {
+      "rate": 100.0,
+      "se": 0.0,
+      "succ": 17,
+      "eps": 17
+     },
+     {
+      "rate": 91.0,
+      "se": 2.9,
+      "succ": 91,
+      "eps": 100
+     }
+    ],
+    "yam_abc": [
+     {
+      "rate": 64.7,
+      "se": 11.6,
+      "succ": 11,
+      "eps": 17
+     },
+     {
+      "rate": 100.0,
+      "se": 0.0,
+      "succ": 17,
+      "eps": 17
+     },
+     {
+      "rate": 87.5,
+      "se": 8.3,
+      "succ": 14,
+      "eps": 16
+     },
+     {
+      "rate": 81.2,
+      "se": 9.8,
+      "succ": 13,
+      "eps": 16
+     },
+     {
+      "rate": 88.2,
+      "se": 7.8,
+      "succ": 15,
+      "eps": 17
+     },
+     {
+      "rate": 94.1,
+      "se": 5.7,
+      "succ": 16,
+      "eps": 17
+     },
+     {
+      "rate": 86.0,
+      "se": 3.5,
+      "succ": 86,
+      "eps": 100
+     }
+    ]
+   },
+   "tasks": {
+    "yam_molmoact2": 100,
+    "yam_abc": 100
+   },
+   "rating": {
+    "yam_molmoact2": {
+     "r": 2310,
+     "se": 69
+    },
+    "yam_abc": {
+     "r": 2074,
+     "se": 56
+    }
+   },
+   "name": "Claude Opus 5.6 (as policy)",
+   "type": "Agent",
+   "org": "Anthropic",
+   "logo": "anthropic",
+   "url": "",
+   "released": "2026-12",
+   "note": "one layout per task instead of five, so 2 episodes per task over both stations; agent: the model picks gripper motions for both arms directly from camera images and joint readings, with no tools. Same step limit as the policies and no depth, but it is given camera calibration, and our motion solver turns its gripper poses into joint angles",
+   "extra": []
   },
   {
    "id": "ora@yam",
@@ -2403,12 +2522,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1788,
+     "r": 1745,
      "se": 28
     },
     "yam_abc": {
-     "r": 2116,
-     "se": 33
+     "r": 2076,
+     "se": 32
     }
    },
    "name": "Ora",
@@ -2531,11 +2650,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1245,
+     "r": 1202,
      "se": 40
     },
     "yam_abc": {
-     "r": 1269,
+     "r": 1234,
      "se": 33
     }
    },
@@ -2659,12 +2778,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 902,
+     "r": 860,
      "se": 82
     },
     "yam_abc": {
-     "r": 1066,
-     "se": 46
+     "r": 1031,
+     "se": 45
     }
    },
    "name": "π0.5 (ABC-130k, 20k steps)",
@@ -2787,11 +2906,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 573,
-     "se": 190
+     "r": 531,
+     "se": 189
     },
     "yam_abc": {
-     "r": 708,
+     "r": 673,
      "se": 106
     }
    },
@@ -2915,11 +3034,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 967,
+     "r": 925,
      "se": 70
     },
     "yam_abc": {
-     "r": 1032,
+     "r": 998,
      "se": 49
     }
    },
@@ -3043,11 +3162,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 720,
+     "r": 678,
      "se": 131
     },
     "yam_abc": {
-     "r": 479,
+     "r": 445,
      "se": 189
     }
    },
@@ -3171,11 +3290,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 938,
+     "r": 895,
      "se": 75
     },
     "yam_abc": {
-     "r": 1019,
+     "r": 985,
      "se": 50
     }
    },
@@ -3299,12 +3418,12 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1100,
+     "r": 1058,
      "se": 52
     },
     "yam_abc": {
-     "r": 1103,
-     "se": 43
+     "r": 1069,
+     "se": 42
     }
    },
    "name": "π0.5 (robocurve)",
@@ -3427,11 +3546,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 573,
-     "se": 190
+     "r": 531,
+     "se": 189
     },
     "yam_abc": {
-     "r": 1095,
+     "r": 1060,
      "se": 43
     }
    },
@@ -3551,11 +3670,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1471,
+     "r": 1428,
      "se": 31
     },
     "yam_abc": {
-     "r": 1606,
+     "r": 1571,
      "se": 27
     }
    },
@@ -3675,11 +3794,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1471,
+     "r": 1428,
      "se": 31
     },
     "yam_abc": {
-     "r": 1484,
+     "r": 1450,
      "se": 28
     }
    },
@@ -3799,11 +3918,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 1500,
+     "r": 1458,
      "se": 30
     },
     "yam_abc": {
-     "r": 1551,
+     "r": 1516,
      "se": 27
     }
    },
@@ -3923,11 +4042,11 @@
    },
    "rating": {
     "yam_molmoact2": {
-     "r": 573,
-     "se": 190
+     "r": 531,
+     "se": 189
     },
     "yam_abc": {
-     "r": 626,
+     "r": 591,
      "se": 131
     }
    },
